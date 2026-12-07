@@ -12,3 +12,6 @@ Progress, ticks and streaks are stored per browser in localStorage. No login, no
 
 ## Privacy
 Unlisted: public URL, not linked anywhere, `noindex` meta tags and `robots.txt` keep search engines out.
+
+## After changing app.js or style.css
+Bump the `?v=...` on the `<script>` and `<link>` tags in every page, so browsers fetch the new file instead of a cached one.
