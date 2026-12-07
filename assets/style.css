@@ -86,3 +86,5 @@ footer button{font-size:13px;padding:3px 10px}
 .confetti{position:fixed;top:-20px;font-size:24px;z-index:40;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 @media (max-width:600px){h1{font-size:28px}.stats .bar{display:none}.lesson .m{display:none}}
+.cell .vsnote{padding:8px 14px;font-size:13.5px;color:#9aa6b8;border-top:1px solid #2c3442}
+.cell .vsnote code{background:#2c3442;color:#e8edf5}

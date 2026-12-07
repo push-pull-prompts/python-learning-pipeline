@@ -143,11 +143,14 @@ function setupCells() {
     const btns = document.createElement("div"); btns.className = "btns";
     const run = document.createElement("button"); run.className = "run"; run.textContent = "▶ Run";
     const reset = document.createElement("button"); reset.className = "ghost"; reset.textContent = "↺ Reset";
+    const copy = document.createElement("button"); copy.className = "ghost"; copy.textContent = "📋 Copy";
     const hint = document.createElement("span"); hint.className = "hint"; hint.textContent = "Ctrl + Enter also runs";
-    btns.append(run, reset, hint);
+    btns.append(run, reset, copy, hint);
+    const vs = document.createElement("div"); vs.className = "vsnote";
+    vs.innerHTML = "💻 Want the real thing? Copy this code, paste it into a <code>.py</code> file in VS Code, and press ▷ Run. Same Python, your own computer.";
     const out = document.createElement("pre"); out.className = "out";
     const verdict = document.createElement("div"); verdict.className = "verdict";
-    cell.append(label, ta, btns, out, verdict);
+    cell.append(label, ta, btns, out, verdict, vs);
     pre.replaceWith(cell);
     const grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
     ta.addEventListener("input", grow); requestAnimationFrame(grow);
@@ -155,6 +158,10 @@ function setupCells() {
       if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); grow(); }
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run.click(); }
     });
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); }
+      copy.textContent = "✅ Copied"; setTimeout(() => (copy.textContent = "📋 Copy"), 1500);
+    };
     reset.onclick = () => { ta.value = code; grow(); out.className = "out"; out.textContent = ""; verdict.className = "verdict"; };
     run.onclick = async () => {
       run.disabled = true; run.textContent = "⏳ Running"; out.className = "out show"; out.innerHTML = "";
