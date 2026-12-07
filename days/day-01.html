@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 1: Python + VS Code | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="day-01" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 1 · Day 1 · about 30 minutes</p>
+  <h1>Day 1: Python + VS Code, and your first line</h1>
+  <p class="lede">Today you install just two things and run one line of code. That is the whole mission. Small, but it is the first domino.</p>
+  <ul>
+    <li><b>Python</b> is the language you use to give the computer instructions. Like a recipe language, and the computer is the chef.</li>
+    <li><b>VS Code</b> is the app where you write those instructions. Like a notebook that can also press "go".</li>
+  </ul>
+
+  <h2>Warm-up: run Python right now, no install</h2>
+  <p>Before installing anything, prove to yourself that code is not scary. Press ▶ Run on the box below. Then change the words inside the quotes and run it again.</p>
+  <pre class="py" data-title="hello.py" data-check="hello" data-expect="hello pipelines" data-win="First line of Python: done. Now let's do it on your own computer.">
+print("hello pipelines")
+</pre>
+  <p>That ran in your browser. Real projects run on your own machine though, so let's set that up.</p>
+
+  <p>When you see a grey box like <code>python --version</code>, type exactly that into the terminal and press Enter. Copy-paste is allowed.</p>
+
+  <h2>Step 1: Install Python</h2>
+  <ol>
+    <li>Go to <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org/downloads/windows</a>.</li>
+    <li>Click <b>Latest Python 3 Release</b>, scroll down to Files, and click <b>Windows installer (64-bit)</b>.</li>
+    <li>Open the downloaded file.</li>
+    <li><b>Most important click of the day:</b> at the bottom of the first screen, tick <b>Add python.exe to PATH</b>. Skip this and your computer will pretend it has never met Python.</li>
+    <li>Click <b>Install Now</b>, say Yes to Windows, then Close.</li>
+  </ol>
+  <p><b>Mac:</b> download the macOS installer from <a href="https://www.python.org/downloads/macos/" target="_blank" rel="noopener">python.org/downloads/macos</a>, open it, and click Continue until done. On Mac, type <code>python3</code> wherever this guide says <code>python</code>.</p>
+  <h3>Check it worked</h3>
+  <p>Open a terminal: press the Windows key, type <code>PowerShell</code>, press Enter. (Mac: Cmd + Space, type <code>Terminal</code>.) A terminal is just a window where you text your computer instead of clicking. Type:</p>
+  <pre><code>python --version</code></pre>
+  <p>You should see something like <code>Python 3.13.x</code> or higher. If it says "not recognized" or the Microsoft Store opens, you missed the PATH box. Run the installer again and tick it.</p>
+
+  <h2>Step 2: Install VS Code</h2>
+  <ol>
+    <li>Go to <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> and click <b>Download for Windows</b>.</li>
+    <li>Open the downloaded file, accept, and click Next.</li>
+    <li>On <b>Select Additional Tasks</b>, tick everything, especially <b>Add to PATH</b>.</li>
+    <li>Click Install, then Finish.</li>
+  </ol>
+  <p><b>Mac:</b> download, open the .zip, and drag <b>Visual Studio Code</b> into Applications.</p>
+  <h3>Add the Python extension</h3>
+  <p>Out of the box VS Code does not speak Python. This teaches it.</p>
+  <ol>
+    <li>In VS Code, click the <b>Extensions</b> icon on the left (four little squares). Or press Ctrl + Shift + X.</li>
+    <li>Search <code>Python</code> and install the one by <b>Microsoft</b>.</li>
+  </ol>
+  <h3>Check it worked</h3>
+  <p>In the Extensions panel, <b>Python</b> shows under Installed.</p>
+
+  <h2>Step 3: Run your first code (for real this time)</h2>
+  <ol>
+    <li>Make a folder in Documents called <code>daily-pipeline</code>.</li>
+    <li>In VS Code: <b>File &gt; Open Folder</b>, pick that folder. If asked "Do you trust the authors?", click Yes. You are the author.</li>
+    <li>Click the <b>New File</b> icon next to the folder name and call it <code>hello.py</code>.</li>
+    <li>Type this line:
+      <pre><code>print("hello pipelines")</code></pre></li>
+    <li>Save (Ctrl + S), then click the <b>Run</b> triangle ▷ at the top-right.</li>
+  </ol>
+  <h3>Check it worked</h3>
+  <p>The panel at the bottom prints:</p>
+  <pre><code>hello pipelines</code></pre>
+  <div class="callout good"><p>Done. You are now a person who has run Python. Screenshot it and post it in #study, then tick this lesson off below.</p></div>
+  <p><b>Stuck?</b> Post a screenshot, the step number, and whether you are on Windows or Mac in #study. Need the deeper version with every tool? It lives in <a href="day-00.html">Day 0: the full toolbox</a>.</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for two curious humans.</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

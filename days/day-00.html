@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 0: The full toolbox | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="day-00" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 1 · Day 0 · reference · about 60 to 90 minutes</p>
+  <h1>Day 0: The full toolbox (reference)</h1>
+  <p class="lede">Every tool for the whole course, installed and checked. You do not need all of this today: <a href="day-01.html">Day 1</a> covers the first two. Come back here when a later lesson says "you need X now", or when something breaks.</p>
+
+  <div class="callout"><p>What we are building over the next few weeks is a "Daily Data Pipeline": a little robot that wakes up every day, grabs fresh data from the internet (weather, cricket scores, currency rates), tidies it up, and puts it neatly in a database. Today we are not building the robot. Today we are just buying the tools and checking they are not broken.</p></div>
+
+  <h2>Your toolbox, explained like a kitchen</h2>
+  <table>
+    <tr><th>Tool</th><th>What it is</th><th>Kitchen version</th></tr>
+    <tr><td>Python</td><td>The programming language you write instructions in</td><td>The recipe language. The computer is the chef, and Python is how you tell it what to cook</td></tr>
+    <tr><td>VS Code</td><td>The app where you write and run code</td><td>Your kitchen counter, where all the cooking happens</td></tr>
+    <tr><td>pandas + requests</td><td>Add-on Python packages. requests fetches data from the internet, pandas cleans tables of data</td><td>requests is the delivery guy who brings groceries; pandas is the knife that chops them</td></tr>
+    <tr><td>Virtual environment</td><td>A private box of packages just for one project</td><td>A lunchbox, so this project's food does not mix with every other project's food</td></tr>
+    <tr><td>Git + GitHub</td><td>Git saves snapshots of your code; GitHub stores those snapshots online</td><td>Git is the save button in a video game; GitHub is the cloud save, so your progress survives a dead laptop</td></tr>
+    <tr><td>SQLite</td><td>A tiny database that lives in a single file</td><td>The fridge where the cleaned food is stored, neatly labelled</td></tr>
+  </table>
+  <p>PostgreSQL is a bigger, "proper" database. We will move to it later. Do not install it today; that is next month's problem.</p>
+
+  <h3>What on earth is a terminal?</h3>
+  <p>A terminal is a window where you type commands to your computer instead of clicking things. Think of it as texting your computer: you type a message, press Enter, and it texts back. It looks scary because it is black and has no buttons. It is not scary. It is just shy.</p>
+  <ul>
+    <li><b>Windows:</b> press the Windows key, type <code>PowerShell</code>, and press Enter. (Windows 11 may call it "Terminal"; same thing.)</li>
+    <li><b>Mac:</b> press Cmd + Space, type <code>Terminal</code>, and press Enter.</li>
+  </ul>
+  <p>When this guide shows a grey box like <code>python --version</code>, it means: type exactly that into the terminal and press Enter. Capital letters, spaces, and dashes all matter. Copy-paste is allowed and encouraged; nobody is grading your typing.</p>
+
+  <h3>Ground rules</h3>
+  <ul>
+    <li>Do the steps in order. Each one depends on the one before it.</li>
+    <li>After every install there is a <b>Check it worked</b> test. Do not skip it. Skipping it is how people lose an entire Saturday.</li>
+    <li>If something looks different from this guide, do not guess. Screenshot it and post it in #study.</li>
+    <li>This guide assumes Windows. Mac users, look for the <b>Mac:</b> notes.</li>
+  </ul>
+
+  <h2>Step 1: Install Python (the recipe language)</h2>
+  <p>Install the newest Python 3 from python.org. Anything 3.12 or newer works for us. Python is the brain; everything else in this guide is furniture.</p>
+  <h3>Windows</h3>
+  <ol>
+    <li>Go to <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org/downloads/windows</a>.</li>
+    <li>At the top, click the link for the <b>Latest Python 3 Release</b>. On that page, scroll to the Files list and click <b>Windows installer (64-bit)</b>. A file called something like <code>python-3.x.x-amd64.exe</code> lands in your Downloads folder. (If your laptop has an ARM chip, which is rare, pick ARM64 instead.)</li>
+    <li>Double-click that file to open the installer.</li>
+    <li><b>THE MOST IMPORTANT CLICK OF THE DAY:</b> at the bottom of the first screen, tick the box that says <b>Add python.exe to PATH</b>. If you skip it, your computer will act like it has never heard of Python, and you will spend an hour wondering why.
+      <div class="callout"><p><b>What is PATH?</b> It is your computer's phone book. Ticking the box writes Python's number into it, so when you type <code>python</code>, the computer knows who to call.</p></div></li>
+    <li>Click <b>Install Now</b>. Say Yes if Windows asks "Do you want to allow this app to make changes?"</li>
+    <li>If the last screen shows <b>Disable path length limit</b>, click it. It removes an old Windows rule about long file names. Then click Close.</li>
+  </ol>
+  <div class="callout warn"><p><b>Heads-up:</b> python.org also offers a newer tool called the <b>Python install manager</b> (you may see a "Download using the Python install manager" button). It is fine too, but the classic installer above is what this guide walks through, so pick that one to keep your screens matching ours. The classic installer stops after Python 3.16, so later on we may switch.</p></div>
+  <h3>Mac</h3>
+  <ol>
+    <li>Go to <a href="https://www.python.org/downloads/macos/" target="_blank" rel="noopener">python.org/downloads/macos</a> and download the <b>macOS 64-bit universal2 installer</b> (a .pkg file) for the latest Python 3.</li>
+    <li>Double-click it and keep clicking Continue, Agree, Install. Type your Mac password when asked.</li>
+    <li>When it finishes, a Finder window pops up. Double-click <b>Install Certificates.command</b> in it. This lets Python talk to websites safely, and our pipeline lives on talking to websites.</li>
+    <li>On a Mac, the command is <code>python3</code>, not <code>python</code>. Everywhere this guide says <code>python</code>, Mac users type <code>python3</code>. Same for pip: Mac users type <code>pip3</code>.</li>
+  </ol>
+  <h3>Check it worked</h3>
+  <p>Close any terminal you already had open (it will not notice the new install otherwise). Open a fresh one and type:</p>
+  <pre><code>python --version</code></pre>
+  <p>You should see something like <code>Python 3.13.5</code> (your numbers may be bigger, which is fine). Then try:</p>
+  <pre><code>pip --version</code></pre>
+  <p>You should see a line that starts with <code>pip</code> and a version number. pip is Python's app store; we will use it in Step 3.</p>
+  <p><b>If it fails on Windows:</b> if you see "python is not recognized" or the Microsoft Store suddenly opens, you missed the PATH tickbox. Run the installer again, choose Modify or uninstall and reinstall, and tick the box this time. It happens to everyone once.</p>
+
+  <h2>Step 2: Install VS Code (the kitchen counter)</h2>
+  <p>VS Code is a free code editor from Microsoft. Think of it as Microsoft Word for code, minus the paperclip and plus a built-in terminal. It is not the same thing as "Visual Studio" (the big purple one). We want the blue one called <b>Visual Studio Code</b>.</p>
+  <h3>Windows</h3>
+  <ol>
+    <li>Go to <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> and click the big <b>Download for Windows</b> button.</li>
+    <li>Open the downloaded file (something like <code>VSCodeUserSetup-x64-....exe</code>).</li>
+    <li>Accept the agreement, click Next on the folder screens (the defaults are fine).</li>
+    <li>On the <b>Select Additional Tasks</b> screen, tick all of these:
+      <ul>
+        <li>Add "Open with Code" action to Windows Explorer file context menu</li>
+        <li>Add "Open with Code" action to Windows Explorer directory context menu</li>
+        <li>Register Code as an editor for supported file types</li>
+        <li>Add to PATH (usually already ticked; leave it ticked)</li>
+      </ul></li>
+    <li>Click Install, then Finish. VS Code opens itself.</li>
+  </ol>
+  <p><b>Mac:</b> download from the same site, open the .zip, and drag <b>Visual Studio Code</b> into your Applications folder. Open it once. Then press Cmd + Shift + P, type <code>shell command</code>, and click <b>Shell Command: Install 'code' command in PATH</b>.</p>
+  <h3>Add the two extensions (power-ups)</h3>
+  <p>Extensions are like apps for VS Code. Out of the box it does not really understand Python; these two teach it.</p>
+  <ol>
+    <li>In VS Code, click the <b>Extensions</b> icon on the left bar (it looks like four little squares, one flying off). Or press Ctrl + Shift + X (Mac: Cmd + Shift + X).</li>
+    <li>In the search box type <code>Python</code>. Install the one called <b>Python</b> published by <b>Microsoft</b> (blue tick next to the name). It may also pull in friends like Pylance and Python Debugger; that is normal, let them in.</li>
+    <li>Search <code>Jupyter</code>. Install <b>Jupyter</b> by Microsoft. This lets you run code in small chunks and see results instantly, like a calculator with memory. Great for poking at data.</li>
+  </ol>
+  <p>Only install extensions from Microsoft for now. Random extensions with 12 downloads are how laptops get weird.</p>
+  <h3>Check it worked</h3>
+  <p>Close and reopen your terminal, then type:</p>
+  <pre><code>code --version</code></pre>
+  <p>You should see a version number (like <code>1.10x.x</code>) and some gibberish below it. Gibberish is good here. Then in VS Code, open the Extensions panel and confirm <b>Python</b> and <b>Jupyter</b> both appear under Installed.</p>
+
+  <h2>Step 3: Project folder, lunchbox, and the first two packages</h2>
+  <p>This step makes a folder for the project, a virtual environment (the lunchbox) inside it, and installs pandas and requests into that lunchbox.</p>
+  <div class="callout"><p><b>Why the lunchbox?</b> If you install packages straight onto your computer, every project shares one giant messy fridge. Six months later project A needs pandas version 2 and project B needs version 3, and they fight. A virtual environment gives each project its own lunchbox, so nobody eats anybody else's sandwich.</p></div>
+  <h3>3a. Make the project folder</h3>
+  <ol>
+    <li>Open File Explorer, go to Documents, right-click, choose <b>New &gt; Folder</b>, and name it <code>daily-pipeline</code>. No spaces in the name; spaces in folder names are a tiny tax you pay forever.</li>
+    <li>In VS Code, click <b>File &gt; Open Folder...</b>, pick <code>daily-pipeline</code>, and click Select Folder. If VS Code asks "Do you trust the authors of the files in this folder?", click <b>Yes, I trust the authors</b>. (You are the author. Trust yourself.)</li>
+    <li>Open VS Code's built-in terminal: <b>Terminal &gt; New Terminal</b> from the top menu (or press Ctrl + ` , the key under Esc). A panel appears at the bottom. It is already standing inside your project folder, which saves you a lot of typing.</li>
+  </ol>
+  <h3>3b. Make the lunchbox (virtual environment)</h3>
+  <p>In that bottom terminal, type:</p>
+  <pre><code>python -m venv .venv</code></pre>
+  <p>Translation: "Python, please run your venv tool and make a lunchbox called .venv." Nothing exciting prints. A new folder called <code>.venv</code> appears in the left sidebar. Do not open it, do not edit it, do not name your pets after it.</p>
+  <p>Now open the lunchbox ("activate" it):</p>
+  <ul>
+    <li><b>Windows:</b> <code>.venv\Scripts\Activate.ps1</code></li>
+    <li><b>Mac:</b> <code>source .venv/bin/activate</code></li>
+  </ul>
+  <p>When it works, your terminal line starts with <code>(.venv)</code>. That green-ish label is your proof that you are inside the lunchbox.</p>
+  <p><b>Windows error "running scripts is disabled on this system"?</b> Windows is being overprotective. Run this once, type Y if asked, then try the activate command again:</p>
+  <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+  <p>VS Code may also pop up "We noticed a new environment has been created. Do you want to select it for the workspace folder?" Click <b>Yes</b>. If it does not, press Ctrl + Shift + P, type <code>Python: Select Interpreter</code>, and pick the one that mentions <code>.venv</code>.</p>
+  <h3>3c. Install pandas and requests</h3>
+  <p>With <code>(.venv)</code> showing, type:</p>
+  <pre><code>python -m pip install pandas requests</code></pre>
+  <p>pip downloads both packages and their friends. Lots of text scrolls by; it ends with "Successfully installed ...". A yellow warning saying a newer pip is available is harmless. You can fix it with <code>python -m pip install --upgrade pip</code> if it bothers you.</p>
+  <div class="callout warn"><p><b>Rule for life:</b> every time you open this project in a new terminal, activate the lunchbox first. No <code>(.venv)</code> label means your packages are "missing", even though they are right there in the box.</p></div>
+  <h3>Check it worked</h3>
+  <pre><code>python -c "import pandas, requests; print('pandas', pandas.__version__, '| requests', requests.__version__)"</code></pre>
+  <p>You should see something like <code>pandas 3.x.x | requests 2.x.x</code>. If you see <code>ModuleNotFoundError</code>, you are probably outside the lunchbox. Look for <code>(.venv)</code>, activate, and try again.</p>
+
+  <h2>Step 4: Git and GitHub (save points and the cloud)</h2>
+  <p>Git takes snapshots of your project, so when you break something (you will, it is tradition) you can travel back in time. GitHub is a website that stores those snapshots online and lets you and your buddy work on the same code. It also doubles as your portfolio for job hunting, so it is worth doing properly.</p>
+  <h3>4a. Install Git (Windows)</h3>
+  <ol>
+    <li>Go to <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com/downloads</a>, click Windows, then click the link for the latest 64-bit <b>Git for Windows Setup</b>.</li>
+    <li>Open the downloaded file. The installer asks about 12 questions. It is like a very chatty waiter. For almost all of them, just click Next. Only change these two:
+      <ul>
+        <li><b>Choosing the default editor used by Git:</b> pick <b>Use Visual Studio Code as Git's default editor</b>. (The default is Vim, a legendary editor that famously nobody can figure out how to exit.)</li>
+        <li><b>Adjusting the name of the initial branch in new repositories:</b> pick <b>Override the default branch name</b> and leave it as <code>main</code>. This matches GitHub.</li>
+      </ul></li>
+    <li>On the PATH screen, keep the recommended option (<b>Git from the command line and also from 3rd-party software</b>).</li>
+    <li>Click Install, then Finish.</li>
+  </ol>
+  <p><b>Mac:</b> open Terminal and type <code>git --version</code>. If Git is missing, the Mac offers to install the command line developer tools. Click Install and wait. Done, no website needed.</p>
+  <h3>4b. Tell Git who you are</h3>
+  <p>Git stamps your name on every snapshot, like signing your homework. Close and reopen the terminal, then run these two lines with your own details (keep the quotes):</p>
+  <pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+  <p>Use the same email you will use for GitHub in the next step.</p>
+  <h3>4c. Make a GitHub account</h3>
+  <ol>
+    <li>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</li>
+    <li>Enter your email, a strong password, and a username. Pick a username you would not mind a recruiter seeing. <code>xX_pandaSlayer_Xx</code> is a choice; your name is a better one.</li>
+    <li>Solve the puzzle, enter the code GitHub emails you, and choose the Free plan.</li>
+    <li>Send your username to your study buddy so you can follow each other.</li>
+  </ol>
+  <p>You do not need to create a repository yet. We will do that together later, with a proper explanation of push and pull.</p>
+  <h3>Check it worked</h3>
+  <pre><code>git --version
+git config --global --list</code></pre>
+  <p>The first line shows something like <code>git version 2.5x.x</code>. The second shows your <code>user.name</code> and <code>user.email</code>. Then log in at github.com once to confirm the account works.</p>
+
+  <h2>Step 5: SQLite (the fridge)</h2>
+  <p>Good news: Python already has SQLite built in. You do not install a database server, set passwords, or summon IT. The whole database is one file, like <code>pipeline.db</code>, sitting in your project folder. All you need is a window to peek inside that file.</p>
+  <h3>Install DB Browser for SQLite (the fridge window)</h3>
+  <ol>
+    <li>Go to <a href="https://sqlitebrowser.org/dl/" target="_blank" rel="noopener">sqlitebrowser.org/dl</a>.</li>
+    <li><b>Windows:</b> under Windows, download <b>DB Browser for SQLite - Standard installer for 64-bit Windows</b> (a .msi file). Open it and click Next until it finishes. On the shortcuts screen, tick Desktop so you can find it later.</li>
+    <li><b>Mac:</b> download the Intel or Apple Silicon .dmg that matches your Mac (Apple menu &gt; About This Mac tells you), open it, and drag the app into Applications.</li>
+  </ol>
+  <p>It is a free app that shows database tables like a spreadsheet, and lets you run SQL queries on them.</p>
+  <p><b>Prefer staying inside VS Code?</b> Instead of the app, you can install the <b>SQLite Viewer</b> extension from the Extensions panel and click any .db file to see its tables. Either works; DB Browser can also edit and run SQL, so this guide uses it.</p>
+  <div class="callout"><p><b>PostgreSQL: not today.</b> PostgreSQL is the big-league database used in real data engineering jobs. We will graduate to it once the pipeline works on SQLite. Installing it now is like buying a forklift to move one cardboard box. Skip it.</p></div>
+  <h3>Check it worked</h3>
+  <p>In the VS Code terminal (with <code>(.venv)</code> showing), type:</p>
+  <pre><code>python -c "import sqlite3; print('SQLite', sqlite3.sqlite_version)"</code></pre>
+  <p>You should see <code>SQLite 3.x.x</code>. Then open DB Browser for SQLite once to make sure it launches.</p>
+  <p>Curious what SQLite looks like from Python? This box runs a real (in-memory) SQLite database right in your browser:</p>
+  <pre class="py" data-title="fridge_test.py">
+import sqlite3
+
+conn = sqlite3.connect(":memory:")   # a pretend fridge that vanishes when done
+conn.execute("CREATE TABLE weather (city TEXT, temp_c REAL)")
+conn.execute("INSERT INTO weather VALUES ('Hyderabad', 31), ('Delhi', 38)")
+
+for row in conn.execute("SELECT city, temp_c FROM weather ORDER BY temp_c DESC"):
+    print(row)
+
+print("SQLite version:", sqlite3.sqlite_version)
+</pre>
+
+  <h2>Final test: hello pipelines</h2>
+  <p>If this prints, your setup is done and you are officially a person who has run Python. Put it on your CV. (Do not put it on your CV.)</p>
+  <ol>
+    <li>In VS Code, with the <code>daily-pipeline</code> folder open, hover over the folder name in the left sidebar and click the <b>New File</b> icon (a page with a plus). Name it <code>hello.py</code>. The <code>.py</code> ending tells everyone "this is Python".</li>
+    <li>Type this one line into the file:
+      <pre><code>print("hello pipelines")</code></pre></li>
+    <li>Save with Ctrl + S (Mac: Cmd + S).</li>
+    <li>Look at the bottom-right corner of VS Code. It should mention your Python version and <code>.venv</code>. If it does not, press Ctrl + Shift + P, run <b>Python: Select Interpreter</b>, and pick the <code>.venv</code> one.</li>
+    <li>Click the <b>Run</b> button (the triangle ▷ at the top-right of the editor).</li>
+  </ol>
+  <p>The terminal at the bottom prints <code>hello pipelines</code>. That is it. You told a computer to do something and it obeyed. Screenshot it and post it in #study for bragging rights.</p>
+
+  <h2>Bonus round: a 10-line baby pipeline</h2>
+  <p>Optional, but it proves every tool works together. It grabs the current temperature from a free weather API (no sign-up), puts it in a pandas table, and saves it into a SQLite database. Make a new file <code>baby_pipeline.py</code> in VS Code and paste:</p>
+  <pre><code>import sqlite3
+import pandas as pd
+import requests
+
+url = "https://api.open-meteo.com/v1/forecast?latitude=17.38&amp;longitude=78.48&amp;current=temperature_2m"
+data = requests.get(url, timeout=10).json()          # 1. Extract: fetch from the internet
+
+df = pd.DataFrame([{                                   # 2. Transform: make a tidy table
+    "city": "Hyderabad",
+    "temp_c": data["current"]["temperature_2m"],
+    "time": data["current"]["time"],
+}])
+
+with sqlite3.connect("pipeline.db") as conn:          # 3. Load: save into the database
+    df.to_sql("weather", conn, if_exists="append", index=False)
+    print(pd.read_sql("SELECT * FROM weather", conn))</code></pre>
+  <p>Run it. You should see a little table with a city, a temperature, and a time. A file called <code>pipeline.db</code> appears in your folder. Open it in DB Browser for SQLite (Open Database, then the Browse Data tab) and your row is sitting in the <code>weather</code> table. Run the script again and a second row appears. Congratulations: that is the whole project in miniature. The next few weeks are just making it bigger, cleaner, and automatic.</p>
+  <p class="meta">(The latitude and longitude are for Hyderabad. Swap in your own city's numbers from a map if you like.)</p>
+
+  <h2>Troubleshooting and cheat sheet</h2>
+  <p>Most setup problems are one of these five. Before asking for help, find your error here first; it is faster than waiting for a reply.</p>
+  <table>
+    <tr><th>What you see</th><th>What it means</th><th>Fix</th></tr>
+    <tr><td><code>python is not recognized</code> or the Microsoft Store opens</td><td>PATH box was not ticked in Step 1</td><td>Re-run the Python installer, tick <b>Add python.exe to PATH</b>, then close and reopen every terminal</td></tr>
+    <tr><td><code>code</code> or <code>git</code> is not recognized</td><td>Terminal opened before the install finished</td><td>Close all terminals (and VS Code), reopen, try again. Still broken? Restart the computer</td></tr>
+    <tr><td><code>running scripts is disabled on this system</code></td><td>Windows blocking the lunchbox activation</td><td>Run <code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code>, then activate again</td></tr>
+    <tr><td><code>ModuleNotFoundError: No module named 'pandas'</code></td><td>You are outside the lunchbox, or VS Code picked the wrong Python</td><td>Activate <code>(.venv)</code> in the terminal, and pick the .venv interpreter via <b>Python: Select Interpreter</b></td></tr>
+    <tr><td>Mac: <code>command not found: python</code></td><td>Macs use python3</td><td>Type <code>python3</code> and <code>pip3</code> instead</td></tr>
+  </table>
+  <p><b>Still stuck?</b> Post in #study with three things: a screenshot of the error, the command you typed, and whether you are on Windows or Mac. "It doesn't work" with no screenshot is a riddle, not a question.</p>
+  <h3>Daily cheat sheet</h3>
+  <p>Every study session starts the same way:</p>
+  <ol>
+    <li>Open VS Code, then <b>File &gt; Open Folder &gt; daily-pipeline</b> (or File &gt; Open Recent).</li>
+    <li>Open a terminal: <b>Terminal &gt; New Terminal</b>.</li>
+    <li>Check for <code>(.venv)</code>. If missing, activate: <code>.venv\Scripts\Activate.ps1</code> (Mac: <code>source .venv/bin/activate</code>).</li>
+    <li>Code. Run with the ▷ button. Break things. Fix things. Repeat.</li>
+  </ol>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>python --version</code></td><td>Shows your Python version</td></tr>
+    <tr><td><code>python -m venv .venv</code></td><td>Makes a new lunchbox (once per project)</td></tr>
+    <tr><td><code>.venv\Scripts\Activate.ps1</code></td><td>Opens the lunchbox (Windows, every session)</td></tr>
+    <tr><td><code>python -m pip install &lt;name&gt;</code></td><td>Installs a package into the lunchbox</td></tr>
+    <tr><td><code>python -m pip list</code></td><td>Lists what is in the lunchbox</td></tr>
+    <tr><td><code>deactivate</code></td><td>Closes the lunchbox</td></tr>
+    <tr><td><code>git --version</code></td><td>Shows your Git version</td></tr>
+  </table>
+  <p class="meta">Download pages checked on 3 Dec 2026.</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for two curious humans.</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

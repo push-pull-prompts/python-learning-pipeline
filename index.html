@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Data Pipeline: a Python course for two</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root=".">
+<header class="top"><div class="wrap"><a class="brand" href="index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <h1>Build a robot that fetches data while you sleep.</h1>
+  <p class="lede">A small, friendly Python course for two people. One new bite at a time. No PDFs, no 40-tab toolbox on day one, and every code box on this site actually runs. Press ▶ and Python answers back, right here in your browser.</p>
+
+  <section class="hero">
+    <strong>Your scoreboard</strong> <span class="meta">(saved on this browser only, nobody else sees it)</span>
+    <div class="big">
+      <div class="stat"><div class="n">🔥 <span data-stat="streak">0</span></div><div class="l">day streak</div></div>
+      <div class="stat"><div class="n">🏅 <span data-stat="best">0</span></div><div class="l">best streak ever</div></div>
+      <div class="stat"><div class="n">✅ <span data-stat="done">0/0</span></div><div class="l">lessons done (<span data-stat="pct">0%</span>)</div></div>
+    </div>
+    <div class="bar"><i></i></div>
+    <p data-nudge class="meta" style="margin:12px 0 0"></p>
+    <p style="margin:14px 0 0"><a class="lesson" id="continue" href="#" style="display:inline-block;padding:8px 16px;font-weight:650">Continue →</a></p>
+  </section>
+
+  <h2>The plan, in one picture</h2>
+  <p>Over about five weeks we build a <b>Daily Data Pipeline</b>: a script that wakes up every morning, grabs fresh weather data from the internet, tidies it, and files it neatly in a database. Like a newspaper delivery kid who also irons the newspaper.</p>
+  <table>
+    <tr><th>Week</th><th>You learn</th><th>Pipeline part</th></tr>
+    <tr><td>1</td><td>Setup, variables, lists, dicts, loops, functions</td><td>The basics every step needs</td></tr>
+    <tr><td>2</td><td>Files, JSON, <code>requests</code></td><td><b>Extract</b>: pull data from a free API</td></tr>
+    <tr><td>3</td><td><code>pandas</code></td><td><b>Transform</b>: clean it into a tidy table</td></tr>
+    <tr><td>4</td><td>SQLite (PostgreSQL later)</td><td><b>Load</b>: store it in a real database</td></tr>
+    <tr><td>5</td><td>Scheduling, logging, GitHub</td><td>Make it run by itself and show it off</td></tr>
+  </table>
+
+  <h2>Lessons</h2>
+  <p class="meta">New days appear here as they are released. Old ones stay forever, so latecomers can binge.</p>
+  <div id="map"></div>
+
+  <h2>How this site works</h2>
+  <ul>
+    <li><b>Grey boxes are for your terminal.</b> Dark boxes with a ▶ Run button are live Python. Edit them, break them, press Reset to get the original back.</li>
+    <li><b>Your streak</b> grows each day you run any code or tick a lesson. Miss a whole day and it resets to zero, like a Duolingo owl but less threatening.</li>
+    <li><b>Progress lives in your browser.</b> Switch laptop or clear your browser data and the scoreboard starts fresh. Your skills, luckily, stay in your head.</li>
+    <li><b>Stuck?</b> Post a screenshot, the lesson and step, and Windows or Mac in #study.</li>
+  </ul>
+</div></main>
+<footer><div class="wrap">Made for two curious humans. <button id="reset-progress">Reset my progress</button></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
