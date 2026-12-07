@@ -8,7 +8,8 @@ Progress, ticks and streaks are stored per browser in localStorage. No login, no
 2. Runnable code: `<pre class="py" data-title="file.py">...</pre>` (escape `<` as `&lt;`).
 3. Auto-checked challenge: add `data-check="name" data-expect="text that must be printed"`.
    Optional anti-hardcoding: `data-twist="old=>new" data-twist-expect="new answer"` reruns the code with swapped data.
-4. In `assets/app.js`, add the day to `LESSONS` (and remove it from `COMING_SOON`).
+4. In `assets/app.js`, add the day to `LESSONS` with `status: "current"` (and remove it from `COMING_SOON`).
+5. Set the previous current day to `status: "closed", closedOn: "<date>"`. Closed days stay readable for latecomers, with a banner pointing to the current day.
 
 ## Privacy
 Unlisted: public URL, not linked anywhere, `noindex` meta tags and `robots.txt` keep search engines out.

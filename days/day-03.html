@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 3: Functions | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css?v=20261207c">
+</head>
+<body data-lesson="day-03" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 1 · Day 3 · about 45 minutes</p>
+  <h1>Day 3: Functions, or how to stop copy-pasting your life away</h1>
+  <p class="lede">Today you teach Python your own tricks. Write the steps once, give them a name, and call that name whenever you need it. This is the single most useful idea in programming, and you will use it on every day of this course from here on.</p>
+
+  <div class="callout"><p><b>Today's mission:</b> write two functions of your own, one that converts Celsius to Fahrenheit and one that finds the hottest city. Then you'll see the skeleton of the whole Daily Data Pipeline, built entirely from functions.</p></div>
+
+  <h2>1. The problem: copy-paste disease</h2>
+  <p>Say you need three temperatures in Fahrenheit. Without functions you write the same formula three times:</p>
+  <pre class="py" data-title="copy_paste.py">
+hyd = 31 * 9 / 5 + 32
+delhi = 38 * 9 / 5 + 32
+chennai = 34 * 9 / 5 + 32
+
+print(hyd, delhi, chennai)
+</pre>
+  <p>Works fine. Now imagine the formula had a mistake and it was copied into 40 places. You'd be fixing it 40 times, and you'd miss one. That one would be the bug that wrecks your Friday.</p>
+
+  <h2>2. def: writing a recipe card</h2>
+  <p>A function is a <b>recipe card</b>. You write the steps once and give the card a name. After that, whenever you want the dish, you just say the name.</p>
+  <pre class="py" data-title="first_function.py">
+def say_hello():
+    print("Hello from inside a function!")
+    print("I can do many lines, too.")
+
+say_hello()
+say_hello()
+</pre>
+  <ul>
+    <li><code>def</code> means "define", or in plain words "I'm writing a new recipe card".</li>
+    <li><code>say_hello</code> is the card's name. Same naming rules as variables: no spaces, use underscores.</li>
+    <li><code>()</code> and <code>:</code> end the line. The brackets look empty now, but they get filled in the next section.</li>
+    <li>The steps are <b>indented by 4 spaces</b>, just like inside a <code>for</code> loop.</li>
+  </ul>
+  <div class="callout warn"><p><b>Writing the card does not cook anything.</b> Delete the last two lines and run it again. Nothing happens. A function only runs when you <b>call</b> it, by writing its name with brackets: <code>say_hello()</code>.</p></div>
+
+  <h2>3. Parameters: giving the recipe its ingredients</h2>
+  <p>A recipe gets more useful when you can hand it ingredients. These inputs are called <b>parameters</b>. They go inside the brackets.</p>
+  <pre class="py" data-title="parameters.py">
+def describe(city, temp_c):
+    print(f"{city} is {temp_c}°C today")
+
+describe("Hyderabad", 31)
+describe("Delhi", 38)
+describe("Shimla", 12)
+</pre>
+  <p>Each time you call <code>describe</code>, Python puts the first value into the <code>city</code> box and the second into <code>temp_c</code>, then runs the steps. Order matters: <code>describe(31, "Hyderabad")</code> would say "31 is Hyderabad°C today", which is grammatically brave.</p>
+
+  <h2>4. return: getting something back</h2>
+  <p>This is the most important part of today, so slow down here.</p>
+  <p>Picture a vending machine. You put in a coin (the parameter), and it <b>gives you</b> a snack (the return value). You can then eat the snack, keep it, or give it to a friend. <code>print</code> is different. It's like a machine that just <b>shouts</b> "CHIPS!" and keeps them. You heard about the chips, but your hands are empty.</p>
+  <pre class="py" data-title="return_vs_print.py">
+def to_fahrenheit(temp_c):
+    return temp_c * 9 / 5 + 32
+
+hyd_f = to_fahrenheit(31)      # the answer lands in a box
+print(hyd_f)
+print(to_fahrenheit(38) + 1)   # and you can keep working with it
+print(to_fahrenheit(0), to_fahrenheit(100))
+</pre>
+  <p>Now see what happens when a function prints but forgets to return:</p>
+  <pre class="py" data-title="the_trap.py">
+def to_fahrenheit_oops(temp_c):
+    print(temp_c * 9 / 5 + 32)   # shouts the answer, does not hand it back
+
+result = to_fahrenheit_oops(31)
+print("I got back:", result)
+</pre>
+  <p>It printed 87.8, but <code>result</code> is <b>None</b>, which is Python's word for "nothing". <b>Rule of thumb:</b> functions that calculate something should <code>return</code> it. Leave the printing to whoever calls them.</p>
+  <div class="callout sql"><p><b>SQL brain:</b> a function with <code>return</code> is a <b>scalar function</b> (a UDF). <code>to_fahrenheit(temp_c)</code> works like <code>ROUND(price, 2)</code> or <code>UPPER(name)</code>: a value goes in and a value comes out, so you can use it anywhere a value fits. You've been calling other people's functions in SQL for years. Today you start writing your own.</p></div>
+
+  <h2>5. Default values: the "usual order"</h2>
+  <p>You can give a parameter a default value, so callers can skip it if they're happy with the usual.</p>
+  <pre class="py" data-title="defaults.py">
+def describe(city, temp_c, unit="C"):
+    print(f"{city}: {temp_c}°{unit}")
+
+describe("Delhi", 38)           # uses the default "C"
+describe("Delhi", 100.4, "F")   # overrides it
+</pre>
+  <p>It's like your regular chai order. Unless you say otherwise, it comes with sugar.</p>
+
+  <h2>6. Functions that work on a whole table</h2>
+  <p>Remember the list of dicts from Day 2 (a whole table)? Functions can take a whole table as their ingredient, and can call other functions too.</p>
+  <pre class="py" data-title="table_functions.py">
+def to_fahrenheit(temp_c):
+    return temp_c * 9 / 5 + 32
+
+def add_fahrenheit(rows):
+    for row in rows:
+        row["temp_f"] = to_fahrenheit(row["temp_c"])   # a function calling a function
+    return rows
+
+weather = [
+    {"city": "Hyderabad", "temp_c": 31},
+    {"city": "Delhi", "temp_c": 38},
+]
+
+for row in add_fahrenheit(weather):
+    print(row)
+</pre>
+  <p>That's basically <code>ALTER TABLE ... ADD COLUMN temp_f</code> plus an <code>UPDATE</code>, in four lines.</p>
+
+  <section class="challenge">
+    <h3>🏆 Challenge: build your own tools</h3>
+    <p>Fill in the two functions. Replace each <code>pass</code> (Python's "nothing here yet") with real code. <b>Do not edit the test lines at the bottom.</b> They call your functions and print the results, the same way your pipeline will later.</p>
+    <ol>
+      <li><code>c_to_f(temp_c)</code> should <b>return</b> the temperature in Fahrenheit. The formula is <code>temp_c * 9 / 5 + 32</code>.</li>
+      <li><code>hottest(rows)</code> should <b>return</b> the hottest row (the whole dict). You did this with a loop on Day 2; now you're wrapping it in a recipe card.</li>
+    </ol>
+    <p>When it works, the output is:</p>
+    <pre><code>0°C is 32.0°F
+100°C is 212.0°F
+Hottest: Nagpur at 111.2°F</code></pre>
+    <pre class="py" data-title="challenge.py" data-check="functions" data-expect="0°C is 32.0°F|100°C is 212.0°F|Hottest: Nagpur at 111.2°F" data-twist="&quot;temp_c&quot;: 44=>&quot;temp_c&quot;: 9|&quot;temp_c&quot;: 12=>&quot;temp_c&quot;: 47" data-twist-expect="Hottest: Shimla at 116.6°F" data-win="You just built your own tools. Every step of our pipeline will be a function exactly like these.">
+def c_to_f(temp_c):
+    # return the temperature in Fahrenheit
+    pass
+
+
+def hottest(rows):
+    # return the hottest row (the whole dict)
+    pass
+
+
+# ---------- Tests: do not edit below this line ----------
+weather = [
+    {"city": "Hyderabad", "temp_c": 31},
+    {"city": "Delhi", "temp_c": 38},
+    {"city": "Nagpur", "temp_c": 44},
+    {"city": "Chennai", "temp_c": 34},
+    {"city": "Shimla", "temp_c": 12},
+]
+print(f"0°C is {c_to_f(0)}°F")
+print(f"100°C is {c_to_f(100)}°F")
+h = hottest(weather)
+print(f"Hottest: {h['city']} at {c_to_f(h['temp_c'])}°F")
+</pre>
+    <details><summary>💡 Hint 1: c_to_f is one line</summary>
+      <p>Swap <code>pass</code> for <code>return</code> followed by the formula, using the parameter name: <code>return temp_c * 9 / 5 + 32</code>.</p>
+    </details>
+    <details><summary>💡 Hint 2: hottest is your Day 2 answer in a box</summary>
+      <p>Take your Day 2 loop. Change <code>weather</code> to <code>rows</code> (the parameter's name), indent everything by 4 extra spaces so it sits inside the function, and finish with <code>return hottest_so_far</code> instead of printing.</p>
+    </details>
+    <details><summary>💡 Hint 3: the error says something about None</summary>
+      <p>That means one of your functions still hands back nothing. Check that both end with a <code>return</code> line, and that the <code>return</code> is <b>outside</b> the loop (indented to the same level as <code>for</code>, not further in). Otherwise it returns after looking at only the first row.</p>
+    </details>
+    <details><summary>👀 Solution (give it 10 honest minutes first)</summary>
+      <pre><code>def c_to_f(temp_c):
+    return temp_c * 9 / 5 + 32
+
+
+def hottest(rows):
+    hottest_so_far = rows[0]
+    for row in rows:
+        if row["temp_c"] &gt; hottest_so_far["temp_c"]:
+            hottest_so_far = row
+    return hottest_so_far</code></pre>
+      <p>Python actually has a one-liner for this, <code>max(rows, key=lambda r: r["temp_c"])</code>, but that's a story for another day. Knowing what it does under the hood is the point.</p>
+    </details>
+    <p class="meta"><b>Bonus:</b> write <code>coldest(rows)</code>, and <code>count_above(rows, limit)</code>, which returns how many cities are hotter than <code>limit</code>. Call it as <code>count_above(weather, 30)</code>.</p>
+  </section>
+
+  <h2>7. Sneak peek: the whole pipeline is just functions</h2>
+  <p>Here's the big reveal. The Daily Data Pipeline we're building is three functions passing a table along, like a relay race. Today the data is fake. In Week 2, <code>extract</code> fetches real weather from the internet. In Week 4, <code>load</code> writes to a real database. The shape stays exactly the same.</p>
+  <pre class="py" data-title="pipeline_skeleton.py">
+def extract():
+    # Week 2: this will call a real weather API
+    return [
+        {"city": "Hyderabad", "temp_c": 31},
+        {"city": "Delhi", "temp_c": 38},
+    ]
+
+def transform(rows):
+    # Week 3: pandas will do the heavy cleaning here
+    for row in rows:
+        row["temp_f"] = round(row["temp_c"] * 9 / 5 + 32, 1)
+    return rows
+
+def load(rows):
+    # Week 4: this will INSERT into SQLite
+    for row in rows:
+        print("Saving:", row)
+
+def run_pipeline():
+    raw = extract()
+    clean = transform(raw)
+    load(clean)
+    print("Pipeline finished ✅")
+
+run_pipeline()
+</pre>
+  <p>Extract, Transform, Load. Yes, that's literally ETL, the thing data engineers get paid for. You just wrote its skeleton on Day 3.</p>
+
+  <h2>Cheat sheet for today</h2>
+  <table>
+    <tr><th>Thing</th><th>Looks like</th><th>Think of it as</th></tr>
+    <tr><td>define a function</td><td><code>def name(params):</code></td><td>writing a recipe card</td></tr>
+    <tr><td>call a function</td><td><code>name(values)</code></td><td>cooking from the card</td></tr>
+    <tr><td>parameter</td><td><code>def f(temp_c):</code></td><td>an ingredient slot</td></tr>
+    <tr><td>return</td><td><code>return answer</code></td><td>the vending machine handing you the snack</td></tr>
+    <tr><td>None</td><td>what you get with no return</td><td>an empty hand</td></tr>
+    <tr><td>default value</td><td><code>def f(x, unit="C"):</code></td><td>your usual order</td></tr>
+    <tr><td>pass</td><td><code>pass</code></td><td>"nothing here yet" placeholder</td></tr>
+  </table>
+  <p><b>Also try it in VS Code:</b> save your challenge answer as <code>day3.py</code> in your <code>daily-pipeline</code> folder and run it with ▷. Then run the pipeline skeleton as <code>pipeline.py</code>. That file is going to grow up with you over the next four weeks.</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for curious humans.</div></footer>
+<script src="../assets/app.js?v=20261207c"></script>
+</body>
+</html>

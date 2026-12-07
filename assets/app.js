@@ -2,13 +2,16 @@
    Everything is stored in this browser only (localStorage). No login, no server. */
 
 // ---- 1. The lesson list. To publish a new day: add a line here and a file in /days. ----
+// status: "reference" = always-useful guide, "closed" = the group has finished it (still readable to catch up),
+// "current" = the lesson the group is on right now. When a new day goes live, set the old "current" to "closed".
 const LESSONS = [
-  { id: "day-00", week: "Week 1: Setup and basics", title: "Day 0: The full toolbox (reference)", file: "days/day-00.html", blurb: "Every tool for the whole course, installed and checked. Come back here when stuck.", mins: 90 },
-  { id: "day-01", week: "Week 1: Setup and basics", title: "Day 1: Python + VS Code, and your first line", file: "days/day-01.html", blurb: "Install two things, print one sentence, feel like a hacker.", mins: 30 },
-  { id: "day-02", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, SQL rows in disguise, and a robot that repeats itself.", mins: 45 },
+  { id: "day-00", status: "reference", week: "Week 1: Setup and basics", title: "Day 0: The full toolbox (reference)", file: "days/day-00.html", blurb: "Every tool for the whole course, installed and checked. Come back here when stuck.", mins: 90 },
+  { id: "day-01", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 1: Python + VS Code, and your first line", file: "days/day-01.html", blurb: "Install two things, print one sentence, feel like a hacker.", mins: 30 },
+  { id: "day-02", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, SQL rows in disguise, and a robot that repeats itself.", mins: 45 },
+  { id: "day-03", status: "current", week: "Week 1: Setup and basics", title: "Day 3: Functions", file: "days/day-03.html", blurb: "Teach Python your own reusable tricks. Write once, call forever.", mins: 45 },
 ];
 const COMING_SOON = [
-  { week: "Week 1: Setup and basics", title: "Day 3: Functions", blurb: "Teach Python your own reusable tricks. Unlocks soon." },
+  { week: "Week 1: Setup and basics", title: "Day 4: Files", blurb: "Save data to your computer and read it back. Unlocks soon." },
 ];
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -67,6 +70,11 @@ function renderStats() {
 }
 
 // ---- 4. Course map (index page) ----
+const BADGE = {
+  closed: l => `<span class="badge closed">🏁 Group finished ${l.closedOn || ""} · catch up anytime</span>`,
+  current: () => `<span class="badge current">📍 Group is here now</span>`,
+  reference: () => `<span class="badge ref">📖 Reference</span>`,
+};
 function renderMap() {
   const map = document.getElementById("map"); if (!map) return;
   const s = load(); let html = "", lastWeek = "";
@@ -74,13 +82,23 @@ function renderMap() {
   all.forEach((l, i) => {
     if (l.week !== lastWeek) { html += `<div class="week">${l.week}</div>`; lastWeek = l.week; }
     const done = l.open && s.done[l.id];
-    if (l.open) html += `<a class="lesson${done ? " done" : ""}" href="${l.file}"><span class="tick">${done ? "✓" : i}</span><span><div class="t">${l.title}</div><div class="b">${l.blurb}</div></span><span class="m">${l.mins} min</span></a>`;
+    const badge = l.open && BADGE[l.status] ? BADGE[l.status](l) : "";
+    if (l.open) html += `<a class="lesson${done ? " done" : ""} ${l.status || ""}" href="${l.file}"><span class="tick">${done ? "✓" : i}</span><span><div class="t">${l.title}</div><div class="b">${l.blurb}</div>${badge}</span><span class="m">${l.mins} min</span></a>`;
     else html += `<div class="lesson locked"><span class="tick">🔒</span><span><div class="t">${l.title}</div><div class="b">${l.blurb}</div></span></div>`;
   });
   map.innerHTML = html;
-  const next = LESSONS.find(l => !s.done[l.id]);
+  const cur = LESSONS.find(l => l.status === "current");
+  const next = cur && !s.done[cur.id] ? cur : LESSONS.find(l => l.status !== "reference" && !s.done[l.id]);
   const btn = document.getElementById("continue");
-  if (btn) { btn.href = next ? next.file : LESSONS[LESSONS.length - 1].file; btn.textContent = next ? `Continue: ${next.title.split(":")[0]} →` : "All caught up. Review the latest →"; }
+  if (btn) { btn.href = next ? next.file : LESSONS[LESSONS.length - 1].file; btn.textContent = next ? `${next === cur ? "Today's lesson" : "Catch up"}: ${next.title.split(":")[0]} →` : "All caught up. Review the latest →"; }
+}
+function renderStatusBanner() {
+  const id = document.body.dataset.lesson; if (!id) return;
+  const l = LESSONS.find(x => x.id === id); if (!l || l.status !== "closed") return;
+  const cur = LESSONS.find(x => x.status === "current");
+  const el = document.createElement("div"); el.className = "callout closedbanner";
+  el.innerHTML = `<p>🏁 <b>The group finished this lesson${l.closedOn ? " on " + l.closedOn : ""}.</b> It stays here so anyone joining later can catch up at their own pace. Everything still runs, and ticking it still counts.${cur ? ` The group is now on <a href="${ROOT}/${cur.file}">${cur.title.split(":")[0]} →</a>` : ""}</p>`;
+  const h1 = document.querySelector("main h1"); h1 && h1.parentNode.insertBefore(el, h1);
 }
 
 // ---- 5. Lesson page: finish button and prev/next ----
@@ -126,6 +144,8 @@ const FRIENDLY = [
   [/SyntaxError/, () => `Python could not read that line. Look for missing quotes, brackets, colons or commas near the arrow.`],
   [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals, like a column name in SQL.`],
   [/IndexError/, () => `You asked for a list position that does not exist. Remember: counting starts at 0.`],
+  [/'NoneType' object is not subscriptable|NoneType/, () => `Something gave back <b>None</b> (Python's word for "nothing"). Did your function forget to <code>return</code> its answer? A function that only prints is a waiter who tells you about the food but never brings it.`],
+  [/missing \d+ required positional argument/, () => `You called a function without giving it all its inputs. Check the brackets: one value for each name in its <code>def</code> line.`],
   [/TypeError: can only concatenate str/, () => `You tried to glue text and a number with <code>+</code>. Use an f-string like <code>f"{x}"</code> or wrap the number in <code>str()</code>.`],
   [/TypeError/, () => `Wrong type of thing used here, like adding a word to a number.`],
 ];
@@ -239,4 +259,4 @@ function setupReset() {
   b.onclick = () => { if (confirm("Wipe all your ticks and your streak on this browser? This cannot be undone.")) { localStorage.removeItem(KEY); location.reload(); } };
 }
 
-renderStats(); renderMap(); renderFinish(); setupCells(); setupReset();
+renderStats(); renderMap(); renderStatusBanner(); renderFinish(); setupCells(); setupReset();
