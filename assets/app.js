@@ -7,11 +7,12 @@
 const LESSONS = [
   { id: "day-00", status: "reference", week: "Week 1: Setup and basics", title: "Day 0: The full toolbox (reference)", file: "days/day-00.html", blurb: "Every tool for the whole course, installed and checked. Come back here when stuck.", mins: 90 },
   { id: "day-01", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 1: Python + VS Code, and your first line", file: "days/day-01.html", blurb: "Install two things, print one sentence, feel like a hacker.", mins: 30 },
-  { id: "day-02", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, SQL rows in disguise, and a robot that repeats itself.", mins: 45 },
-  { id: "day-03", status: "current", week: "Week 1: Setup and basics", title: "Day 3: Functions", file: "days/day-03.html", blurb: "Teach Python your own reusable tricks. Write once, call forever.", mins: 45 },
+  { id: "day-02", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, table rows in disguise, and a robot that repeats itself.", mins: 45 },
+  { id: "day-03", status: "closed", closedOn: "9 Dec", week: "Week 1: Setup and basics", title: "Day 3: Functions", file: "days/day-03.html", blurb: "Teach Python your own reusable tricks. Write once, call forever.", mins: 45 },
+  { id: "day-04", status: "current", week: "Week 1: Setup and basics", title: "Day 4: Files", file: "days/day-04.html", blurb: "Give Python a memory: save a table, read it back, dodge the text trap.", mins: 45 },
 ];
 const COMING_SOON = [
-  { week: "Week 1: Setup and basics", title: "Day 4: Files", blurb: "Save data to your computer and read it back. Unlocks soon." },
+  { week: "Week 1: Setup and basics", title: "Day 5: JSON", blurb: "The format the internet talks in. The last stop before real weather data. Unlocks soon." },
 ];
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -137,12 +138,13 @@ function getPython(statusEl) {
 }
 const FRIENDLY = [
   [/NameError: name '(.+?)' is not defined/, m => `Python has never heard of <b>${m[1]}</b>. Typo? Missing quotes? Or you used it before creating it.`],
-  [/IndentationError|unexpected indent|expected an indented block/, () => `Spacing problem. Lines inside a <code>for</code> or <code>if</code> need 4 spaces in front. Python is fussy about this like a SQL formatter with OCD.`],
+  [/IndentationError|unexpected indent|expected an indented block/, () => `Spacing problem. Lines inside a <code>for</code> or <code>if</code> need 4 spaces in front. Python is fussier about neat spacing than your strictest school teacher.`],
   [/SyntaxError: unterminated string|EOL while scanning/, () => `A quote was opened and never closed. Every <code>"</code> needs a partner.`],
   [/SyntaxError: '\(' was never closed|was never closed/, () => `A bracket was opened and never closed. Count your <code>(</code> and <code>)</code>.`],
   [/SyntaxError: expected ':'/, () => `Missing colon. Lines starting with <code>for</code>, <code>if</code> or <code>def</code> end with <code>:</code>.`],
   [/SyntaxError/, () => `Python could not read that line. Look for missing quotes, brackets, colons or commas near the arrow.`],
-  [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals, like a column name in SQL.`],
+  [/FileNotFoundError|No such file or directory/, () => `Python looked for that file and found nothing. Check the spelling, and make sure the code that <b>writes</b> the file ran first. (On this page, refreshing wipes the pretend disk.)`],
+  [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals: it must match the column name exactly.`],
   [/IndexError/, () => `You asked for a list position that does not exist. Remember: counting starts at 0.`],
   [/'NoneType' object is not subscriptable|NoneType/, () => `Something gave back <b>None</b> (Python's word for "nothing"). Did your function forget to <code>return</code> its answer? A function that only prints is a waiter who tells you about the food but never brings it.`],
   [/list indices must be integers or slices, not str/, () => `You used a column name like <code>["city"]</code> on a whole <b>list</b> (a table). Column names only work on <b>one row</b> (a dict). Did your function return the whole table when it should return a single row?`],
@@ -224,7 +226,7 @@ async function check(pre, text, err, verdict, src, py) {
   const missing = want.split("|").filter(w => !text.includes(w));
   if (missing.length) {
     verdict.className = "verdict fail";
-    verdict.textContent = "Not quite yet. Compare your output with what the challenge asks for, character by character. Open a hint if you are stuck.";
+    verdict.textContent = "Not quite yet. Compare your output with what the challenge asks for, character by character. " + (pre.dataset.failHint || "Open a hint if you are stuck.");
     return;
   }
   if (pre.dataset.twist) {
@@ -233,7 +235,7 @@ async function check(pre, text, err, verdict, src, py) {
     const r = await runQuiet(py, twisted);
     if (!pre.dataset.twistExpect.split("|").every(w => r.text.includes(w))) {
       verdict.className = "verdict fail";
-      verdict.textContent = "🕵️ Plot twist: we secretly changed the temperatures and ran your code again, and it gave the old answer. Is the answer typed into your code? Make Python find it, like a query, not a sticky note.";
+      verdict.textContent = "🕵️ Plot twist: we secretly changed the temperatures and ran your code again, and it gave the old answer. Is the answer typed into your code? Make Python find it, not a sticky note.";
       return;
     }
   }

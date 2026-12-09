@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 4: Files | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css?v=20261209b">
+</head>
+<body data-lesson="day-04" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 1 · Day 4 · about 45 minutes</p>
+  <h1>Day 4: Files, or how to give Python a memory</h1>
+  <p class="lede">So far, everything your code made disappeared the moment it finished, like a whiteboard wiped clean every night. Today Python learns to write things down in a notebook that's still there tomorrow. A pipeline that forgets everything isn't much of a pipeline.</p>
+
+  <div class="callout"><p><b>Today's mission:</b> save your weather table to a CSV file, read it back, and dodge the sneakiest trap in data work: numbers that come back as text. By the end you'll have two reusable functions, <code>save_csv</code> and <code>load_csv</code>.</p></div>
+
+  <div class="callout warn"><p><b>Where do the files go?</b> On this page, Python writes to a pretend disk inside your browser tab. Files survive between boxes on this page, but vanish when you refresh. In VS Code they land for real in your <code>daily-pipeline</code> folder, right next to your <code>.py</code> file, and you can open them in Notepad or Excel.</p></div>
+
+  <h2>1. Writing a file</h2>
+  <pre class="py" data-title="write.py">
+with open("notes.txt", "w") as f:
+    f.write("Day 4 of learning Python\n")
+    f.write("Today I make files\n")
+
+print("Saved! (Python doesn't announce it, so I'm announcing it for Python.)")
+</pre>
+  <p>Line by line:</p>
+  <ul>
+    <li><code>open("notes.txt", "w")</code> opens a file called <code>notes.txt</code> in <b>w</b>rite mode. If it doesn't exist, Python creates it.</li>
+    <li><code>as f</code> gives the open file a short nickname, <code>f</code>, so you can talk to it.</li>
+    <li><code>f.write(...)</code> writes text into it. <code>write</code> doesn't add a new line by itself, so we add <code>\n</code> (the "press Enter" character) at the end.</li>
+    <li><code>with</code> is the polite part. It's like borrowing a library book: when the indented block ends, Python <b>returns the book</b> (closes the file) for you, even if something crashes halfway.</li>
+  </ul>
+
+  <h2>2. Reading it back</h2>
+  <p>Run the box above first, then this one. The file is still there, because that's the whole point of files.</p>
+  <pre class="py" data-title="read.py">
+with open("notes.txt", "r") as f:
+    everything = f.read()
+
+print(everything)
+</pre>
+  <p>Most of the time you'll want the file <b>one line at a time</b>. A file works with a <code>for</code> loop just like a list:</p>
+  <pre class="py" data-title="read_lines.py">
+with open("notes.txt") as f:          # "r" is the default, so you can leave it out
+    for line in f:
+        print("Line:", line.strip())   # strip() trims the invisible \n off the end
+</pre>
+  <p>Try removing <code>.strip()</code> and run again. See the blank lines? That's the <code>\n</code> at the end of each line, plus the one <code>print</code> adds. Two Enters for the price of one.</p>
+
+  <h2>3. The three modes (and the shredder)</h2>
+  <table>
+    <tr><th>Mode</th><th>Means</th><th>Real-life version</th></tr>
+    <tr><td><code>"r"</code></td><td>read (the default)</td><td>reading glasses: look, don't touch</td></tr>
+    <tr><td><code>"w"</code></td><td>write: <b>wipes the file first</b></td><td>a shredder, then a fresh page</td></tr>
+    <tr><td><code>"a"</code></td><td>append: add to the end</td><td>a new sticky note at the bottom</td></tr>
+  </table>
+  <div class="callout warn"><p><code>"w"</code> deletes everything already in the file, instantly, without asking. No "are you sure?", no Recycle Bin. Use it when you mean "replace". For "add more", use <code>"a"</code>.</p></div>
+  <p>Append is how a pipeline keeps a <b>diary</b> of every run. In Week 5 this becomes proper logging.</p>
+  <pre class="py" data-title="append.py">
+with open("pipeline_log.txt", "a") as f:
+    f.write("Pipeline ran. All good.\n")
+
+with open("pipeline_log.txt") as f:
+    print(f.read())
+</pre>
+  <p>Press Run three times. The diary grows by one line each time. Now change <code>"a"</code> to <code>"w"</code> and run it again. The shredder strikes. 🗑️</p>
+
+  <h2>4. CSV: a spreadsheet saved as plain text</h2>
+  <p>A CSV ("comma-separated values") is a table saved as plain text: a header row of column names, then one line per row. Excel opens it, databases import it, and pandas loves it. Python has a built-in <code>csv</code> module, and its <code>DictWriter</code> takes exactly what you've been making since Day 2: a list of dicts.</p>
+  <pre class="py" data-title="write_csv.py">
+import csv
+
+weather = [
+    {"city": "Hyderabad", "temp_c": 31},
+    {"city": "Delhi", "temp_c": 38},
+    {"city": "Shimla", "temp_c": 9},
+]
+
+with open("weather.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=["city", "temp_c"])
+    writer.writeheader()        # the column names row
+    writer.writerows(weather)   # every dict becomes one line
+
+with open("weather.csv") as f:
+    print(f.read())
+</pre>
+  <ul>
+    <li><code>import csv</code> borrows Python's built-in CSV toolbox. No install needed.</li>
+    <li><code>fieldnames</code> is the column list and its order, like the column headings you type across the top row of a spreadsheet.</li>
+    <li><code>newline=""</code> stops Windows from adding a blank line between every row. Just always include it for CSVs. It's one of those "trust me" things.</li>
+  </ul>
+  <p>Reading is the mirror image. <code>DictReader</code> hands you each line back <b>as a dict</b>, with the header as the keys:</p>
+  <pre class="py" data-title="read_csv.py">
+import csv
+
+with open("weather.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        print(row)
+</pre>
+  <p>Look closely at the output. Something is off. Do you see it?</p>
+
+  <h2>5. The text trap 🪤</h2>
+  <p>The temperatures came back in quotes: <code>'31'</code>, not <code>31</code>. A CSV file is just text, so everything comes back out as <b>text</b>, even things that look like numbers. And text compares <i>alphabetically</i>:</p>
+  <pre class="py" data-title="text_trap.py">
+print(9 > 44)        # numbers: is nine bigger than forty-four?
+print("9" > "44")    # text: does "9" come after "44" in the dictionary?
+print("9" + "1")     # text glued together
+print(9 + 1)         # actual maths
+</pre>
+  <p>As text, <code>"9"</code> beats <code>"44"</code> for the same reason "Zebra" comes after "Apple": it compares the first character, and 9 comes after 4. So if you forget to convert, Shimla at 9°C would win "hottest city". Shimla would be thrilled. Your report would be wrong.</p>
+  <p>The fix is <code>int()</code> for whole numbers or <code>float()</code> for decimals:</p>
+  <pre class="py" data-title="fix_the_trap.py">
+import csv
+
+with open("weather.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        row["temp_c"] = int(row["temp_c"])   # text -> number
+        print(row)
+</pre>
+  <div class="callout"><p><b>Spreadsheet brain:</b> ever seen Excel sort a column of numbers and get 1, 10, 100, 2? That happens when the numbers are secretly stored as text (the little green triangle in the corner). Same bug, new costume. <code>int()</code> is Python's "Convert to Number" button.</p></div>
+
+  <section class="challenge">
+    <h3>🏆 Challenge: save it, sneak a row in, load it back</h3>
+    <p>Write two functions:</p>
+    <ol>
+      <li><code>save_csv(rows, path)</code> writes a list of dicts to a CSV file at <code>path</code>, with a header row (columns <code>city</code> and <code>temp_c</code>).</li>
+      <li><code>load_csv(path)</code> reads that CSV back and <b>returns</b> a list of dicts, with <code>temp_c</code> turned back into a <b>number</b>.</li>
+    </ol>
+    <p>Your Day 3 <code>hottest()</code> is already in the box, done for you. The test lines save the table, then <b>sneak an extra city straight into the file</b> (using append mode), then load it back and find the hottest. If your <code>load_csv</code> really reads the file, it'll find the sneaky one.</p>
+    <p>When it works, the last two lines of output are:</p>
+    <pre><code>Loaded 6 rows
+Hottest: Barmer at 49°C</code></pre>
+    <pre class="py" data-title="challenge.py" data-check="files" data-expect="city,temp_c|Loaded 6 rows|Hottest: Barmer at 49°C" data-twist="Barmer,49=>Barmer,19" data-twist-expect="Hottest: Nagpur at 44°C" data-fail-hint="If Shimla (9°C) is winning, Python is comparing text, not numbers: &quot;9&quot; comes after &quot;49&quot; alphabetically. Did load_csv turn temp_c into an int? If the count is 5, load_csv isn't really reading the file." data-win="Your pipeline can now remember things. That's the L in ETL, warming up.">
+import csv
+
+
+def save_csv(rows, path):
+    # write rows (a list of dicts) to a CSV at path, with a header row
+    pass
+
+
+def load_csv(path):
+    # read the CSV at path and return a list of dicts
+    # careful: CSV gives back text, so temp_c must become a number again!
+    pass
+
+
+# ---------- Your Day 3 tool, already done ----------
+def hottest(rows):
+    hottest_so_far = rows[0]
+    for row in rows:
+        if row["temp_c"] > hottest_so_far["temp_c"]:
+            hottest_so_far = row
+    return hottest_so_far
+
+
+# ---------- Tests: do not edit below this line ----------
+weather = [
+    {"city": "Hyderabad", "temp_c": 31},
+    {"city": "Delhi", "temp_c": 38},
+    {"city": "Nagpur", "temp_c": 44},
+    {"city": "Chennai", "temp_c": 34},
+    {"city": "Shimla", "temp_c": 9},
+]
+save_csv(weather, "challenge.csv")
+with open("challenge.csv", "a") as f:
+    f.write("Barmer,49\n")          # a sneaky extra row, straight into the file
+
+print(open("challenge.csv").read())
+rows = load_csv("challenge.csv")
+print(f"Loaded {len(rows)} rows")
+h = hottest(rows)
+print(f"Hottest: {h['city']} at {h['temp_c']}°C")
+</pre>
+    <details><summary>💡 Hint 1: save_csv is section 4, wrapped in a def</summary>
+      <p>Copy the <code>with open(...)</code> block from the <code>write_csv.py</code> box. Swap <code>"weather.csv"</code> for <code>path</code> and <code>weather</code> for <code>rows</code>, and indent it inside the function. It doesn't need to return anything, because its job is to write.</p>
+    </details>
+    <details><summary>💡 Hint 2: load_csv needs an empty list to fill</summary>
+      <p>Start with <code>result = []</code>. Open the file, loop over <code>csv.DictReader(f)</code>, convert <code>temp_c</code> with <code>int()</code>, and <code>result.append(row)</code>. After the loop (not inside it!), <code>return result</code>.</p>
+    </details>
+    <details><summary>💡 Hint 3: the error says "No such file or directory"</summary>
+      <p>Your <code>save_csv</code> probably still says <code>pass</code>, so the file was never written. Or the path inside your function is a typed name like <code>"weather.csv"</code> instead of the <code>path</code> parameter.</p>
+    </details>
+    <details><summary>👀 Solution (10 honest minutes first, you know the drill)</summary>
+      <pre><code>def save_csv(rows, path):
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["city", "temp_c"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def load_csv(path):
+    result = []
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            row["temp_c"] = int(row["temp_c"])
+            result.append(row)
+    return result</code></pre>
+      <p>Spoiler for Week 3: pandas does both in one line each, <code>df.to_csv(path)</code> and <code>pd.read_csv(path)</code>, and even guesses the number types for you. Now you know what it's doing behind the curtain.</p>
+    </details>
+    <p class="meta"><b>Bonus:</b> make <code>save_csv</code> work for <i>any</i> table, not just city and temp_c. Hint: <code>rows[0].keys()</code> gives you the column names of the first row.</p>
+  </section>
+
+  <h2>Cheat sheet for today</h2>
+  <table>
+    <tr><th>Thing</th><th>Looks like</th><th>Think of it as</th></tr>
+    <tr><td>open safely</td><td><code>with open(path, mode) as f:</code></td><td>borrowing a library book (auto-returned)</td></tr>
+    <tr><td>write / wipe</td><td><code>"w"</code> + <code>f.write("text\n")</code></td><td>shredder, then a fresh page</td></tr>
+    <tr><td>append</td><td><code>"a"</code></td><td>sticky note at the bottom</td></tr>
+    <tr><td>read all</td><td><code>f.read()</code></td><td>read the whole notebook</td></tr>
+    <tr><td>read lines</td><td><code>for line in f:</code> + <code>line.strip()</code></td><td>one line at a time</td></tr>
+    <tr><td>write CSV</td><td><code>csv.DictWriter(f, fieldnames=[...])</code></td><td>save a table as a spreadsheet file</td></tr>
+    <tr><td>read CSV</td><td><code>csv.DictReader(f)</code></td><td>open it again (everything comes back as text)</td></tr>
+    <tr><td>text to number</td><td><code>int("38")</code>, <code>float("38.5")</code></td><td>Excel's "Convert to Number"</td></tr>
+  </table>
+  <p><b>Also try it in VS Code:</b> run your challenge answer as <code>day4.py</code> in your <code>daily-pipeline</code> folder. Then look in the folder: <code>challenge.csv</code> is sitting right there, and you can double-click it to open it in Excel. Your code just made a real file on your real computer. 💾</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for curious humans.</div></footer>
+<script src="../assets/app.js?v=20261209b"></script>
+</body>
+</html>

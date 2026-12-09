@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Day 2: Variables, lists, dicts, loops | Daily Data Pipeline</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
-<link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<link rel="stylesheet" href="../assets/style.css?v=20261209b">
 </head>
 <body data-lesson="day-02" data-root="..">
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
 <main><div class="wrap">
   <p class="meta">Week 1 · Day 2 · about 45 minutes</p>
-  <h1>Day 2: Boxes, lists, SQL rows in disguise, and loops</h1>
+  <h1>Day 2: Boxes, lists, table rows in disguise, and loops</h1>
   <p class="lede">Today you learn the four Lego bricks that the whole pipeline is built from. Every box below runs real Python. Press ▶ Run, then poke at the code. Breaking things is literally the homework.</p>
 
   <div class="callout"><p><b>Today's mission:</b> by the end, you will write code that looks at a list of cities and finds the hottest one. That is a tiny version of what our pipeline does with real weather data in Week 2.</p></div>
@@ -39,11 +39,11 @@ print(f"It is {temp_c}°C in {city}. Raining? {is_raining}")
 </pre>
   <p>That last line uses an <b>f-string</b>: put an <code>f</code> before the quotes and anything inside <code>{curly brackets}</code> gets swapped for the box's contents. It is mail merge for code.</p>
   <table>
-    <tr><th>Type</th><th>Example</th><th>SQL cousin</th></tr>
-    <tr><td><code>str</code> (text)</td><td><code>"Hyderabad"</code></td><td><code>VARCHAR</code></td></tr>
-    <tr><td><code>int</code> (whole number)</td><td><code>31</code></td><td><code>INT</code></td></tr>
-    <tr><td><code>float</code> (decimal)</td><td><code>31.5</code></td><td><code>DECIMAL</code> / <code>FLOAT</code></td></tr>
-    <tr><td><code>bool</code> (yes/no)</td><td><code>True</code> / <code>False</code></td><td><code>BIT</code> / <code>BOOLEAN</code></td></tr>
+    <tr><th>Type</th><th>Example</th><th>Everyday version</th></tr>
+    <tr><td><code>str</code> (text)</td><td><code>"Hyderabad"</code></td><td>words, names, anything in quotes</td></tr>
+    <tr><td><code>int</code> (whole number)</td><td><code>31</code></td><td>counting numbers</td></tr>
+    <tr><td><code>float</code> (decimal)</td><td><code>31.5</code></td><td>numbers with a dot, like prices</td></tr>
+    <tr><td><code>bool</code> (yes/no)</td><td><code>True</code> / <code>False</code></td><td>a light switch: on or off</td></tr>
   </table>
   <p>Box labels have rules: no spaces (use <code>temp_c</code>, not <code>temp c</code>), do not start with a number, and capitals matter. <code>City</code> and <code>city</code> are two different boxes, which is a classic way to lose 20 minutes.</p>
 
@@ -61,7 +61,7 @@ cities.append("Pune") # add one to the end
 print(cities)
 </pre>
   <div class="callout warn"><p><b>The weird bit:</b> Python counts from <b>0</b>, not 1. The first item is <code>cities[0]</code>. Think of floors in a building: the ground floor is floor 0. Everyone trips on this once. Some people trip on it for years.</p></div>
-  <p>The <code>#</code> starts a <b>comment</b>: a note for humans that Python ignores. Same idea as <code>--</code> in SQL.</p>
+  <p>The <code>#</code> starts a <b>comment</b>: a note for humans that Python ignores. Like a sticky note on your code.</p>
 
   <h2>4. Dictionaries: one row of a table</h2>
   <p>A list finds things by <i>position</i> (0, 1, 2). A <b>dictionary</b> finds things by <i>name</i>. It is a bunch of <code>"key": value</code> pairs inside curly brackets.</p>
@@ -75,7 +75,7 @@ reading["temp_c"] = 39          # update a value
 reading["wind_kmh"] = 12        # add a new key
 print(reading)
 </pre>
-  <div class="callout sql"><p><b>SQL brain, activate:</b> a dict is <b>one row</b>. The keys are the <b>column names</b>, the values are that row's <b>cell values</b>. <code>reading["temp_c"]</code> is like <code>SELECT temp_c</code> from that one row. And a <b>list of dicts</b>? That is a whole <b>table</b>. Hold that thought, it is coming back in about 90 seconds.</p></div>
+  <div class="callout"><p><b>Spreadsheet brain, activate:</b> a dict is <b>one row</b> of a spreadsheet. The keys are the <b>column headings</b>, the values are that row's <b>cells</b>. <code>reading["temp_c"]</code> means "in this row, give me the cell under the temp_c heading". And a <b>list of dicts</b>? That is a whole <b>table</b>. Hold that thought, it is coming back in about 90 seconds.</p></div>
   <pre class="py" data-title="a_table.py">
 # A list of dicts = a table. Each dict is one row.
 weather = [
@@ -90,7 +90,7 @@ print(weather[1]["city"])     # the city column of the second row
   <p>Fun fact: when we call a real weather API in Week 2, the data arrives looking almost exactly like this. You are already reading API responses and you did not even notice.</p>
 
   <h2>5. for loops: the robot that repeats</h2>
-  <p>A <code>for</code> loop says "for each item in this list, do this". It is a robot walking down the shopping list, one item at a time. In SQL terms, it is walking through a result set row by row, like a cursor (but one people actually like).</p>
+  <p>A <code>for</code> loop says "for each item in this list, do this". It is a robot walking down the shopping list, one item at a time. Or like running your finger down a spreadsheet, one row at a time.</p>
   <pre class="py" data-title="loop.py">
 weather = [
     {"city": "Hyderabad", "temp_c": 31},
@@ -112,7 +112,7 @@ print("done!")
   <p>Why the single quotes in <code>row['city']</code>? The f-string already uses double quotes on the outside, so inside we switch to single quotes so Python does not think the string ended early. Quotes inside quotes need to be a different kind, like nesting dolls.</p>
 
   <h2>6. if: the bouncer</h2>
-  <p><code>if</code> checks whether something is true, and only runs its indented lines if it is. It is a bouncer at a club door. In SQL, it is your <code>WHERE</code> clause (or a <code>CASE WHEN</code>).</p>
+  <p><code>if</code> checks whether something is true, and only runs its indented lines if it is. It is a bouncer at a club door. In a spreadsheet, it is like a filter: only rows that pass the test get through.</p>
   <pre class="py" data-title="bouncer.py">
 weather = [
     {"city": "Hyderabad", "temp_c": 31},
@@ -127,10 +127,10 @@ for row in weather:
         print(f"🙂 {row['city']} is fine")
 </pre>
   <table>
-    <tr><th>Python</th><th>Means</th><th>SQL</th></tr>
-    <tr><td><code>==</code></td><td>is equal to (two signs!)</td><td><code>=</code></td></tr>
-    <tr><td><code>!=</code></td><td>is not equal to</td><td><code>&lt;&gt;</code> or <code>!=</code></td></tr>
-    <tr><td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td><td>bigger, smaller, and so on</td><td>same</td></tr>
+    <tr><th>Python</th><th>Means</th></tr>
+    <tr><td><code>==</code></td><td>is equal to (two signs!)</td></tr>
+    <tr><td><code>!=</code></td><td>is not equal to</td></tr>
+    <tr><td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td><td>bigger, smaller, and so on</td></tr>
   </table>
   <div class="callout warn"><p>One <code>=</code> puts something in a box. Two <code>==</code> asks a question. Mixing them up is the Python version of putting salt in your tea.</p></div>
 
@@ -138,8 +138,8 @@ for row in weather:
     <h3>🏆 Challenge: find the hottest city</h3>
     <p>Below is a table (list of dicts) of five cities. Write code that finds the hottest one and prints exactly this sentence:</p>
     <pre><code>Hottest city: &lt;city&gt; at &lt;temp&gt;°C</code></pre>
-    <p><b>Rules:</b> use a <code>for</code> loop and an <code>if</code>. Do not just look at the numbers and type the answer. Python has to find it, the same way a query has to find it (you cannot write the answer in the <code>WHERE</code> clause and call it a query).</p>
-    <pre class="py" data-title="challenge.py" data-check="hottest" data-expect="Hottest city: Nagpur at 44°C" data-twist="&quot;temp_c&quot;: 44=>&quot;temp_c&quot;: 9|&quot;temp_c&quot;: 12=>&quot;temp_c&quot;: 47" data-twist-expect="Shimla at 47" data-win="You just wrote MAX() by hand. Your future pipeline approves.">
+    <p><b>Rules:</b> use a <code>for</code> loop and an <code>if</code>. Do not just look at the numbers and type the answer. Python has to find it. A calculator that only works when you already know the answer is not a calculator.</p>
+    <pre class="py" data-title="challenge.py" data-check="hottest" data-expect="Hottest city: Nagpur at 44°C" data-twist="&quot;temp_c&quot;: 44=>&quot;temp_c&quot;: 9|&quot;temp_c&quot;: 12=>&quot;temp_c&quot;: 47" data-twist-expect="Shimla at 47" data-win="You just taught Python to find the biggest number by hand. Your future pipeline approves.">
 weather = [
     {"city": "Hyderabad", "temp_c": 31},
     {"city": "Delhi", "temp_c": 38},
@@ -168,7 +168,7 @@ for row in weather:
         hottest = row
 
 print(f"Hottest city: {hottest['city']} at {hottest['temp_c']}°C")</code></pre>
-      <p>Translation into SQL: <code>SELECT city, temp_c FROM weather ORDER BY temp_c DESC LIMIT 1</code>. Python later gets shortcuts for this (<code>max()</code>, and pandas does it in one line), but doing it by hand once is how you understand what those shortcuts do.</p>
+      <p>In plain words: "keep the hottest card in your hand, swap whenever you see a hotter one". Python later gets shortcuts for this (<code>max()</code>, and pandas does it in one line), but doing it by hand once is how you understand what those shortcuts do.</p>
     </details>
     <p class="meta"><b>Bonus, if you are feeling spicy:</b> also print the <i>coldest</i> city. Then print how many cities are above 30°C.</p>
   </section>
@@ -183,12 +183,12 @@ print(f"Hottest city: {hottest['city']} at {hottest['temp_c']}°C")</code></pre>
     <tr><td>dict</td><td><code>{"city": "Delhi"}</code>, <code>x["city"]</code></td><td>one row of a table</td></tr>
     <tr><td>list of dicts</td><td><code>[{...}, {...}]</code></td><td>a whole table</td></tr>
     <tr><td>for loop</td><td><code>for row in table:</code></td><td>walk the rows one by one</td></tr>
-    <tr><td>if</td><td><code>if x &gt; 33:</code></td><td><code>WHERE</code> / <code>CASE WHEN</code></td></tr>
+    <tr><td>if</td><td><code>if x &gt; 33:</code></td><td>a bouncer / a spreadsheet filter</td></tr>
   </table>
   <p><b>Also try it in VS Code:</b> make a file <code>day2.py</code> in your <code>daily-pipeline</code> folder, paste your challenge answer, and run it with ▷. The browser is the practice pitch; VS Code is the real stadium.</p>
   <div id="finish"></div>
 </div></main>
 <footer><div class="wrap">Made for curious humans.</div></footer>
-<script src="../assets/app.js?v=20261209a"></script>
+<script src="../assets/app.js?v=20261209b"></script>
 </body>
 </html>

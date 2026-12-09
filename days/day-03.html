@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Day 3: Functions | Daily Data Pipeline</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
-<link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<link rel="stylesheet" href="../assets/style.css?v=20261209b">
 </head>
 <body data-lesson="day-03" data-root="..">
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
@@ -79,7 +79,7 @@ result = to_fahrenheit_oops(31)
 print("I got back:", result)
 </pre>
   <p>It printed 87.8, but <code>result</code> is <b>None</b>, which is Python's word for "nothing". <b>Rule of thumb:</b> functions that calculate something should <code>return</code> it. Leave the printing to whoever calls them.</p>
-  <div class="callout sql"><p><b>SQL brain:</b> a function with <code>return</code> is a <b>scalar function</b> (a UDF). <code>to_fahrenheit(temp_c)</code> works like <code>ROUND(price, 2)</code> or <code>UPPER(name)</code>: a value goes in and a value comes out, so you can use it anywhere a value fits. You've been calling other people's functions in SQL for years. Today you start writing your own.</p></div>
+  <div class="callout"><p><b>You already use functions like this:</b> in Excel, <code>=ROUND(A2, 2)</code> or <code>=UPPER(B2)</code>: a value goes in and a value comes out, so you can use it anywhere a value fits. You've been using other people's functions for years. Today you start writing your own.</p></div>
 
   <h2>5. Default values: the "usual order"</h2>
   <p>You can give a parameter a default value, so callers can skip it if they're happy with the usual.</p>
@@ -111,7 +111,7 @@ weather = [
 for row in add_fahrenheit(weather):
     print(row)
 </pre>
-  <p>That's basically <code>ALTER TABLE ... ADD COLUMN temp_f</code> plus an <code>UPDATE</code>, in four lines.</p>
+  <p>That's like adding a new column to a spreadsheet and filling it with a formula, all in four lines.</p>
 
   <section class="challenge">
     <h3>🏆 Challenge: build your own tools</h3>
@@ -190,7 +190,7 @@ def transform(rows):
     return rows
 
 def load(rows):
-    # Week 4: this will INSERT into SQLite
+    # Week 4: this will save into a SQLite database
     for row in rows:
         print("Saving:", row)
 
@@ -219,6 +219,6 @@ run_pipeline()
   <div id="finish"></div>
 </div></main>
 <footer><div class="wrap">Made for curious humans.</div></footer>
-<script src="../assets/app.js?v=20261209a"></script>
+<script src="../assets/app.js?v=20261209b"></script>
 </body>
 </html>

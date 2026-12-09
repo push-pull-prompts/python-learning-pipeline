@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Day 0: The full toolbox | Daily Data Pipeline</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
-<link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<link rel="stylesheet" href="../assets/style.css?v=20261209b">
 </head>
 <body data-lesson="day-00" data-root="..">
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
@@ -174,8 +174,8 @@ git config --global --list</code></pre>
     <li><b>Windows:</b> under Windows, download <b>DB Browser for SQLite - Standard installer for 64-bit Windows</b> (a .msi file). Open it and click Next until it finishes. On the shortcuts screen, tick Desktop so you can find it later.</li>
     <li><b>Mac:</b> download the Intel or Apple Silicon .dmg that matches your Mac (Apple menu &gt; About This Mac tells you), open it, and drag the app into Applications.</li>
   </ol>
-  <p>It is a free app that shows database tables like a spreadsheet, and lets you run SQL queries on them.</p>
-  <p><b>Prefer staying inside VS Code?</b> Instead of the app, you can install the <b>SQLite Viewer</b> extension from the Extensions panel and click any .db file to see its tables. Either works; DB Browser can also edit and run SQL, so this guide uses it.</p>
+  <p>It is a free app that shows database tables like a spreadsheet, and lets you ask the database questions (you will learn how in Week 4).</p>
+  <p><b>Prefer staying inside VS Code?</b> Instead of the app, you can install the <b>SQLite Viewer</b> extension from the Extensions panel and click any .db file to see its tables. Either works; DB Browser can also edit data and ask the database questions, so this guide uses it.</p>
   <div class="callout"><p><b>PostgreSQL: not today.</b> PostgreSQL is the big-league database used in real data engineering jobs. We will graduate to it once the pipeline works on SQLite. Installing it now is like buying a forklift to move one cardboard box. Skip it.</p></div>
   <h3>Check it worked</h3>
   <p>In the VS Code terminal (with <code>(.venv)</code> showing), type:</p>
@@ -261,6 +261,6 @@ with sqlite3.connect("pipeline.db") as conn:          # 3. Load: save into the d
   <div id="finish"></div>
 </div></main>
 <footer><div class="wrap">Made for curious humans.</div></footer>
-<script src="../assets/app.js?v=20261209a"></script>
+<script src="../assets/app.js?v=20261209b"></script>
 </body>
 </html>
