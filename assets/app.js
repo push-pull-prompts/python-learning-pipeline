@@ -145,6 +145,7 @@ const FRIENDLY = [
   [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals, like a column name in SQL.`],
   [/IndexError/, () => `You asked for a list position that does not exist. Remember: counting starts at 0.`],
   [/'NoneType' object is not subscriptable|NoneType/, () => `Something gave back <b>None</b> (Python's word for "nothing"). Did your function forget to <code>return</code> its answer? A function that only prints is a waiter who tells you about the food but never brings it.`],
+  [/list indices must be integers or slices, not str/, () => `You used a column name like <code>["city"]</code> on a whole <b>list</b> (a table). Column names only work on <b>one row</b> (a dict). Did your function return the whole table when it should return a single row?`],
   [/missing \d+ required positional argument/, () => `You called a function without giving it all its inputs. Check the brackets: one value for each name in its <code>def</code> line.`],
   [/TypeError: can only concatenate str/, () => `You tried to glue text and a number with <code>+</code>. Use an f-string like <code>f"{x}"</code> or wrap the number in <code>str()</code>.`],
   [/TypeError/, () => `Wrong type of thing used here, like adding a word to a number.`],
