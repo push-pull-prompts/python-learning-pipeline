@@ -9,10 +9,11 @@ const LESSONS = [
   { id: "day-01", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 1: Python + VS Code, and your first line", file: "days/day-01.html", blurb: "Install two things, print one sentence, feel like a hacker.", mins: 30 },
   { id: "day-02", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, table rows in disguise, and a robot that repeats itself.", mins: 45 },
   { id: "day-03", status: "closed", closedOn: "9 Dec", week: "Week 1: Setup and basics", title: "Day 3: Functions", file: "days/day-03.html", blurb: "Teach Python your own reusable tricks. Write once, call forever.", mins: 45 },
-  { id: "day-04", status: "current", week: "Week 1: Setup and basics", title: "Day 4: Files", file: "days/day-04.html", blurb: "Give Python a memory: save a table, read it back, dodge the text trap.", mins: 45 },
+  { id: "day-04", status: "closed", closedOn: "10 Dec", week: "Week 1: Setup and basics", title: "Day 4: Files", file: "days/day-04.html", blurb: "Give Python a memory: save a table, read it back, dodge the text trap.", mins: 45 },
+  { id: "day-05", status: "current", week: "Week 1: Setup and basics", title: "Day 5: JSON", file: "days/day-05.html", blurb: "Read the language websites talk in. Boxes inside boxes, explained slowly.", mins: 45 },
 ];
 const COMING_SOON = [
-  { week: "Week 1: Setup and basics", title: "Day 5: JSON", blurb: "The format the internet talks in. The last stop before real weather data. Unlocks soon." },
+  { week: "Week 2: Extract", title: "Day 6: Fetch real weather from the internet", blurb: "Your code talks to a real website for the first time. Unlocks soon." },
 ];
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -137,6 +138,7 @@ function getPython(statusEl) {
   return pyReady;
 }
 const FRIENDLY = [
+  [/____/, () => `There is still a <code>____</code> blank in your code. Replace each one with the right word or number, then run again.`],
   [/NameError: name '(.+?)' is not defined/, m => `Python has never heard of <b>${m[1]}</b>. Typo? Missing quotes? Or you used it before creating it.`],
   [/IndentationError|unexpected indent|expected an indented block/, () => `Spacing problem. Lines inside a <code>for</code> or <code>if</code> need 4 spaces in front. Python is fussier about neat spacing than your strictest school teacher.`],
   [/SyntaxError: unterminated string|EOL while scanning/, () => `A quote was opened and never closed. Every <code>"</code> needs a partner.`],
@@ -147,6 +149,7 @@ const FRIENDLY = [
   [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals: it must match the column name exactly.`],
   [/IndexError/, () => `You asked for a list position that does not exist. Remember: counting starts at 0.`],
   [/'NoneType' object is not subscriptable|NoneType/, () => `Something gave back <b>None</b> (Python's word for "nothing"). Did your function forget to <code>return</code> its answer? A function that only prints is a waiter who tells you about the food but never brings it.`],
+  [/string indices must be integers/, () => `You tried to open <b>text</b> like a dict. Text is just a sentence, so it has no labels inside. If it is JSON text, turn it into a dict first with <code>json.loads()</code>.`],
   [/list indices must be integers or slices, not str/, () => `You used a column name like <code>["city"]</code> on a whole <b>list</b> (a table). Column names only work on <b>one row</b> (a dict). Did your function return the whole table when it should return a single row?`],
   [/missing \d+ required positional argument/, () => `You called a function without giving it all its inputs. Check the brackets: one value for each name in its <code>def</code> line.`],
   [/TypeError: can only concatenate str/, () => `You tried to glue text and a number with <code>+</code>. Use an f-string like <code>f"{x}"</code> or wrap the number in <code>str()</code>.`],

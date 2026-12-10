@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 5: JSON | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css?v=20261210a">
+</head>
+<body data-lesson="day-05" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 1 · Day 5 · about 45 minutes</p>
+  <h1>Day 5: JSON, the language the internet talks in</h1>
+  <p class="lede">Next week your code will ask a weather website for today's temperature. The website will answer in something called JSON. Today you learn to read it. Good news: it looks almost exactly like the dicts you already know.</p>
+
+  <div class="words">
+    <strong>📖 New words today</strong> (just skim, each one gets explained again when it shows up)
+    <dl>
+      <dt>JSON</dt><dd>A way to write data as plain text so computers can send it to each other. Say it like the name "Jason".</dd>
+      <dt>text (also called a "string")</dt><dd>Letters in quotes, like <code>"hello"</code>. Python can show text, but can't look inside it for parts.</dd>
+      <dt><code>json.loads()</code></dt><dd>Turns JSON <b>text</b> into a real Python dict.</dd>
+      <dt><code>json.dumps()</code></dt><dd>The opposite: turns a dict into JSON <b>text</b>.</dd>
+      <dt>nested</dt><dd>A box inside a box. A dict that has another dict inside it.</dd>
+    </dl>
+  </div>
+
+  <h2>Step 1: JSON is just text</h2>
+  <p>When a website sends you data, it can't send a Python dict. It can only send <b>text</b>, the same way a WhatsApp message is just text. JSON is a polite way of writing a dict as text.</p>
+  <pre class="py" data-title="step1.py">
+message = '{"city": "Delhi", "temp_c": 38}'
+print(message)
+</pre>
+  <p>See the <b>single quotes</b> <code>'</code> on the outside? They make the whole thing <b>one piece of text</b>. It looks like a dict, but to Python it's just a sentence that happens to have curly brackets in it.</p>
+  <div class="callout turn"><p>Change <code>Delhi</code> to your own city and press Run.</p></div>
+
+  <h2>Step 2: Text can't be opened</h2>
+  <p>Let's try to grab the temperature out of that text, the way we did with dicts:</p>
+  <pre class="py" data-title="step2.py">
+message = '{"city": "Delhi", "temp_c": 38}'
+print(message["temp_c"])
+</pre>
+  <p>Error! Python is saying: "this is a sentence, not a box with labels. I can't find a label inside a sentence." It's like a photo of a lunchbox. It looks like a lunchbox, but you can't open a photo and take out the sandwich.</p>
+
+  <h2>Step 3: <code>json.loads()</code> turns text into a real dict</h2>
+  <p>We need to turn the photo into a real lunchbox. That's what <code>json.loads()</code> does.</p>
+  <pre class="py" data-title="step3.py">
+import json
+
+message = '{"city": "Delhi", "temp_c": 38}'
+data = json.loads(message)
+print(data["temp_c"])
+</pre>
+  <p>Line by line:</p>
+  <ul>
+    <li><code>import json</code> borrows Python's built-in JSON toolbox (like <code>import csv</code> yesterday). No install needed.</li>
+    <li><code>json.loads(message)</code> reads the text and builds a real dict out of it.</li>
+    <li><code>data</code> is now a normal dict, so <code>data["temp_c"]</code> works.</li>
+  </ul>
+  <div class="callout turn"><p>Change the last line to <code>print(data["temp_c"] + 2)</code>. Maths works, because 38 is a real number now.</p></div>
+  <div class="callout"><p><b>Memory trick:</b> <code>loads</code> = <b>load</b> from <b>s</b>tring. The "s" at the end means "from text". Text goes in, dict comes out.</p></div>
+
+  <h2>Step 4: <code>json.dumps()</code> goes the other way</h2>
+  <p>Sometimes you have a dict and need to turn it into text, for example to send it somewhere or save it. That's <code>json.dumps()</code>: <b>dump</b> to <b>s</b>tring.</p>
+  <pre class="py" data-title="step4.py">
+import json
+
+reading = {"city": "Pune", "temp_c": 27}
+text = json.dumps(reading)
+print(text)
+</pre>
+  <p>It looks the same when printed, but now it's text again, ready to travel.</p>
+  <div class="callout turn"><p>Change <code>json.dumps(reading)</code> to <code>json.dumps(reading, indent=2)</code>. The <code>indent=2</code> part tells Python to spread it out over several lines so humans can read it. Try <code>indent=6</code> just to see it get silly.</p></div>
+  <table>
+    <tr><th>You have</th><th>You want</th><th>Use</th></tr>
+    <tr><td>JSON text</td><td>a dict you can use</td><td><code>json.loads(text)</code></td></tr>
+    <tr><td>a dict</td><td>JSON text</td><td><code>json.dumps(my_dict)</code></td></tr>
+  </table>
+
+  <h2>Step 5: A box inside a box (nested)</h2>
+  <p>Real JSON from websites is usually <b>nested</b>, which means boxes inside boxes. Think of a school bag that has a lunchbox inside, and the lunchbox has a sandwich inside.</p>
+  <pre class="py" data-title="step5.py">
+bag = {"lunchbox": {"sandwich": "cheese", "fruit": "apple"}}
+
+print(bag["lunchbox"])
+print(bag["lunchbox"]["sandwich"])
+</pre>
+  <p>Read <code>bag["lunchbox"]["sandwich"]</code> from left to right, like opening things:</p>
+  <ol>
+    <li><code>bag</code>: take the school bag</li>
+    <li><code>["lunchbox"]</code>: open it, take out the lunchbox</li>
+    <li><code>["sandwich"]</code>: open that, take out the sandwich</li>
+  </ol>
+  <p>One pair of square brackets per box you open.</p>
+  <div class="callout turn"><p>Make it print the <b>fruit</b> instead.</p></div>
+
+  <h2>Step 6: The real weather shape</h2>
+  <p>Here's what a weather website actually sends back (with made-up numbers). It's the same idea: a big box, with a smaller box called <code>"current"</code> inside.</p>
+  <pre class="py" data-title="step6.py">
+weather = {
+    "latitude": 17.38,
+    "current": {"time": "2026-12-10T14:00", "temperature_2m": 29.4},
+}
+
+print(weather["current"]["temperature_2m"])
+</pre>
+  <p><code>temperature_2m</code> is just the website's name for "temperature, measured 2 metres above the ground". Websites name things however they like. Your job is to copy the names exactly.</p>
+  <div class="callout turn"><p>Make it print the <b>time</b> instead of the temperature.</p></div>
+
+  <h2>Step 7: A list inside a box</h2>
+  <p>Websites also send lists, for example the temperature for each of the next few hours. You already know lists: <code>[0]</code> is the first item, <code>[-1]</code> is the last.</p>
+  <pre class="py" data-title="step7.py">
+weather = {"hourly": {"temperature_2m": [27.1, 28.3, 29.4]}}
+
+temps = weather["hourly"]["temperature_2m"]
+print(temps)
+print(temps[0])
+</pre>
+  <p>We opened two boxes (<code>"hourly"</code>, then <code>"temperature_2m"</code>), and found a list. We put that list in a variable called <code>temps</code> so the next lines stay short and easy to read.</p>
+  <div class="callout turn"><p>Print the <b>last</b> temperature, using <code>[-1]</code>.</p></div>
+
+  <h2>Step 8: Saving JSON to a file</h2>
+  <p>Remember files from yesterday? JSON can be saved too. There are two more tools for it, and the trick is simple: <b>no "s" at the end means a file</b>.</p>
+  <table>
+    <tr><th>Tool</th><th>Does</th></tr>
+    <tr><td><code>json.dump(data, f)</code></td><td>save a dict into a file</td></tr>
+    <tr><td><code>json.load(f)</code></td><td>read a dict back from a file</td></tr>
+  </table>
+  <pre class="py" data-title="step8_save.py">
+import json
+
+reading = {"city": "Pune", "temp_c": 27}
+with open("reading.json", "w") as f:
+    json.dump(reading, f)
+</pre>
+  <p>Run that one first (it saves quietly, so nothing gets printed), then this one:</p>
+  <pre class="py" data-title="step8_load.py">
+import json
+
+with open("reading.json") as f:
+    back = json.load(f)
+print(back["city"], back["temp_c"])
+</pre>
+  <p>Notice that <code>27</code> came back as a real number, not text. That's a big win over CSV: JSON remembers which things are numbers. No <code>int()</code> needed.</p>
+
+  <section class="challenge">
+    <h3>🏆 Challenge: fill in the blanks</h3>
+    <p>This is a real-looking weather message. The code is almost done. Replace each <code>____</code> (four underscores) with the right word or number, then press Run.</p>
+    <p>When it works, you'll see:</p>
+    <pre><code>Now: 29.4°C, wind 11.2 km/h
+First hour: 27.1°C
+Saved and loaded: 29.4</code></pre>
+    <pre class="py" data-title="challenge.py" data-check="json" data-expect="Now: 29.4°C, wind 11.2 km/h|First hour: 27.1°C|Saved and loaded: 29.4" data-twist="&quot;temperature_2m&quot;: 29.4=>&quot;temperature_2m&quot;: 33.3|[27.1,=>[25.5,|&quot;wind_speed_10m&quot;: 11.2=>&quot;wind_speed_10m&quot;: 7.5" data-twist-expect="Now: 33.3°C, wind 7.5 km/h|First hour: 25.5°C|Saved and loaded: 33.3" data-fail-hint="Check each blank against the step it comes from: blank 1 is Step 3, blanks 2 and 3 are Step 6, blank 4 is Step 7, blank 5 is Step 8." data-win="You just read the exact kind of message a weather website sends. Next week, it comes from the real internet.">
+import json
+
+message = '''{
+  "latitude": 17.38,
+  "current": {"time": "2026-12-10T14:00", "temperature_2m": 29.4, "wind_speed_10m": 11.2},
+  "hourly": {"temperature_2m": [27.1, 28.3, 29.4]}
+}'''
+
+# Blank 1: turn the text into a dict (Step 3)
+data = json.____(message)
+
+# Blank 2: the name of the temperature inside "current" (Step 6)
+temp = data["current"]["____"]
+
+# Blank 3: which box is the wind inside? (Step 6)
+wind = data["____"]["wind_speed_10m"]
+
+# Blank 4: the FIRST hourly temperature (Step 7)
+first_hour = data["hourly"]["temperature_2m"][____]
+
+print(f"Now: {temp}°C, wind {wind} km/h")
+print(f"First hour: {first_hour}°C")
+
+# Blank 5: save to a file. No "s", because it's a file (Step 8)
+with open("weather.json", "w") as f:
+    json.____(data, f)
+
+with open("weather.json") as f:
+    again = json.load(f)
+print("Saved and loaded:", again["current"]["temperature_2m"])
+</pre>
+    <details><summary>💡 Hint: blanks 1 and 5</summary>
+      <p>Blank 1 turns <b>text</b> into a dict, so it ends in "s". Blank 5 saves to a <b>file</b>, so it has no "s".</p>
+    </details>
+    <details><summary>💡 Hint: blanks 2, 3 and 4</summary>
+      <p>Look at the message at the top. Inside <code>"current"</code> there are three names: <code>time</code>, <code>temperature_2m</code> and <code>wind_speed_10m</code>. For blank 4, the first item in a list is number... (it's not 1!)</p>
+    </details>
+    <details><summary>👀 Answers</summary>
+      <ol>
+        <li><code>loads</code></li>
+        <li><code>temperature_2m</code></li>
+        <li><code>current</code></li>
+        <li><code>0</code></li>
+        <li><code>dump</code></li>
+      </ol>
+    </details>
+    <p class="meta"><b>Bonus:</b> add a line that prints the <b>last</b> hourly temperature too.</p>
+  </section>
+
+  <section class="recap">
+    <h3>📝 Today in 3 lines</h3>
+    <ol>
+      <li>JSON is data written as <b>text</b>, so websites can send it. <code>json.loads()</code> turns it into a dict, and <code>json.dumps()</code> turns a dict back into text.</li>
+      <li>Nested means boxes inside boxes. Open them left to right, one <code>["name"]</code> per box: <code>data["current"]["temperature_2m"]</code>.</li>
+      <li>For files, drop the "s": <code>json.dump()</code> saves, <code>json.load()</code> reads. JSON remembers numbers, so no <code>int()</code> needed.</li>
+    </ol>
+  </section>
+  <p><b>Also try it in VS Code:</b> run your challenge as <code>day5.py</code>, then open the <code>weather.json</code> file it creates. That's exactly what next week's real weather download will look like.</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for curious humans.</div></footer>
+<script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>

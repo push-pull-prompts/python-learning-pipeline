@@ -95,3 +95,8 @@ footer button{font-size:13px;padding:3px 10px}
 .lesson.current{border:2px solid #f59e0b}
 .lesson.closed:not(.done){background:#f7f5f1}
 .callout.closedbanner{border-color:#8b949e;background:#f1f1ef}
+.callout.turn{border-color:#16a34a;background:#ecfdf3}
+.callout.turn>p:first-child::before{content:"👉 Your turn: ";font-weight:700}
+.words{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:10px 16px;margin:16px 0}
+.words dt{font-weight:700;margin-top:6px}.words dd{margin:0 0 4px 0;color:var(--muted)}
+.recap{background:#fffaf0;border:2px solid #f59e0b;border-radius:16px;padding:6px 18px;margin:28px 0}
