@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Day 6: Fetch real weather | Daily Data Pipeline</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
-<link rel="stylesheet" href="../assets/style.css?v=20261217a">
+<link rel="stylesheet" href="../assets/style.css?v=20261217b">
 </head>
 <body data-lesson="day-06" data-root="..">
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
@@ -52,6 +52,7 @@ print(response.status_code)
     <tr><td><code>200</code></td><td>OK</td><td>Here's your food 🍛</td></tr>
     <tr><td><code>400</code></td><td>Bad request</td><td>"Sir, that's not on the menu"</td></tr>
     <tr><td><code>404</code></td><td>Not found</td><td>Wrong restaurant</td></tr>
+    <tr><td><code>429</code></td><td>Too many requests</td><td>"You've ordered enough today, come back tomorrow"</td></tr>
     <tr><td><code>500</code></td><td>Server error</td><td>The kitchen is on fire</td></tr>
   </table>
   <p class="ex two">✍️ Example 2: your go</p>
@@ -306,6 +307,6 @@ print("Saved to weather_today.json")
   <div id="finish"></div>
 </div></main>
 <footer><div class="wrap">Made for curious humans.</div></footer>
-<script src="../assets/app.js?v=20261217a"></script>
+<script src="../assets/app.js?v=20261217b"></script>
 </body>
 </html>
