@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Day 6: Fetch real weather | Daily Data Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
+</head>
+<body data-lesson="day-06" data-root="..">
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">🐍 Daily Data <span>Pipeline</span></a><div class="stats"></div></div></header>
+<main><div class="wrap">
+  <p class="meta">Week 2 · Day 6 · about 45 minutes</p>
+  <h1>Day 6: Ask the internet for the weather</h1>
+  <p class="lede">Until now, every bit of data was typed by us. Today your code talks to a real weather website and gets today's real temperature back. This is the <b>E</b> in our pipeline: <b>Extract</b>, which just means "go and get the data".</p>
+
+  <div class="callout"><p><b>How today works:</b> every step has two examples. <b>👀 Example 1</b> is complete code: run it, read it, copy it to VS Code. <b>✍️ Example 2</b> gives you only new data with different names. You write the code yourself, using Example 1 as your guide. Copying Example 1 and changing the names is totally allowed. That's how the pattern gets into your fingers.</p></div>
+
+  <div class="words">
+    <strong>📖 New words today</strong> (just skim, each one comes back with an example)
+    <dl>
+      <dt>API</dt><dd>A website made for programs instead of people. You ask it a question in a special link, and it answers with JSON (Day 5!). Think of a restaurant waiter: you give an order, the waiter brings back food. You never go into the kitchen.</dd>
+      <dt>URL</dt><dd>A web link, like <code>https://api.open-meteo.com/v1/forecast</code>. It's the address of the waiter you're talking to.</dd>
+      <dt><code>requests</code></dt><dd>A Python toolbox for talking to websites. You installed it on Day 0, in your lunchbox.</dd>
+      <dt>request / response</dt><dd>The <b>request</b> is your order. The <b>response</b> is what comes back on the plate.</dd>
+      <dt>status code</dt><dd>A number that says how the order went. <code>200</code> means "all good".</dd>
+      <dt>params</dt><dd>The details of your order, like "Hyderabad, temperature please". Short for "parameters".</dd>
+    </dl>
+  </div>
+
+  <div class="callout warn"><p><b>Real data, real numbers:</b> today the boxes call a real weather website, so your numbers will be different from anyone else's, and they change every hour. That's not a bug, that's the weather. You need an internet connection for these boxes.</p></div>
+
+  <h2>Step 1: Knock on the door</h2>
+  <p>We use <code>requests.get()</code> to send a request to a link. The link below asks a free weather website called Open-Meteo for Hyderabad's current temperature. The <code>latitude</code> and <code>longitude</code> numbers in it are Hyderabad's spot on the map.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step1.py">
+import requests
+
+url = "https://api.open-meteo.com/v1/forecast?latitude=17.38&amp;longitude=78.48&amp;current=temperature_2m"
+response = requests.get(url)
+print(response.status_code)
+</pre>
+  <ul>
+    <li><code>import requests</code> opens the toolbox.</li>
+    <li><code>requests.get(url)</code> sends your order to that link and waits for the answer.</li>
+    <li><code>response</code> is the box we put the answer in.</li>
+    <li><code>response.status_code</code> is the "how did it go" number. You should see <code>200</code>.</li>
+  </ul>
+  <table>
+    <tr><th>Status code</th><th>Means</th><th>Restaurant version</th></tr>
+    <tr><td><code>200</code></td><td>OK</td><td>Here's your food 🍛</td></tr>
+    <tr><td><code>400</code></td><td>Bad request</td><td>"Sir, that's not on the menu"</td></tr>
+    <tr><td><code>404</code></td><td>Not found</td><td>Wrong restaurant</td></tr>
+    <tr><td><code>500</code></td><td>Server error</td><td>The kitchen is on fire</td></tr>
+  </table>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Send a request to this link and print its status code.</p>
+  <pre class="py" data-title="your_go_1.py">
+shimla_link = "https://api.open-meteo.com/v1/forecast?latitude=31.10&amp;longitude=77.17&amp;current=wind_speed_10m"
+</pre>
+
+  <h2>Step 2: Open the parcel with <code>.json()</code></h2>
+  <p>The status code only tells us the order arrived. To see the actual food, we open the response with <code>.json()</code>. It does the same job as <code>json.loads()</code> from Day 5: it turns the website's text into a real dict.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step2.py">
+import requests
+
+url = "https://api.open-meteo.com/v1/forecast?latitude=17.38&amp;longitude=78.48&amp;current=temperature_2m"
+response = requests.get(url)
+data = response.json()
+print(data)
+</pre>
+  <p>That's a lot of stuff, but look closely: there's a box called <code>"current"</code> with the temperature inside. Same shape as the Day 5 challenge. Told you it was coming back. 😎</p>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Request this link, turn the response into a dict, and print the whole dict.</p>
+  <pre class="py" data-title="your_go_2.py">
+mumbai_link = "https://api.open-meteo.com/v1/forecast?latitude=19.08&amp;longitude=72.88&amp;current=relative_humidity_2m"
+</pre>
+
+  <h2>Step 3: Dig out just the number</h2>
+  <p>Now we open the boxes left to right, exactly like Day 5: first <code>["current"]</code>, then <code>["temperature_2m"]</code>.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step3.py">
+import requests
+
+url = "https://api.open-meteo.com/v1/forecast?latitude=17.38&amp;longitude=78.48&amp;current=temperature_2m"
+data = requests.get(url).json()
+temp = data["current"]["temperature_2m"]
+print(f"Hyderabad right now: {temp}°C")
+</pre>
+  <p>Notice line 4: <code>requests.get(url).json()</code> does both jobs on one line. Order the food, then open the parcel straight away. It's the same as Step 2, just shorter.</p>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Get this link's data, dig out <code>relative_humidity_2m</code> (how damp the air is, in %), and print a sentence with it.</p>
+  <pre class="py" data-title="your_go_3.py">
+mumbai_link = "https://api.open-meteo.com/v1/forecast?latitude=19.08&amp;longitude=72.88&amp;current=relative_humidity_2m"
+</pre>
+
+  <h2>Step 4: Write the order neatly with <code>params</code></h2>
+  <p>Long links full of <code>?</code> and <code>&amp;</code> are easy to mess up. Instead, put the order details in a dict, and let <code>requests</code> glue them onto the link for you.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step4.py">
+import requests
+
+base = "https://api.open-meteo.com/v1/forecast"
+order = {"latitude": 17.38, "longitude": 78.48, "current": "temperature_2m"}
+
+response = requests.get(base, params=order)
+print(response.url)
+print(response.json()["current"]["temperature_2m"])
+</pre>
+  <ul>
+    <li><code>base</code> is the plain address, with no extras.</li>
+    <li><code>order</code> is a normal dict: one key for each detail.</li>
+    <li><code>params=order</code> tells <code>requests</code> to add those details to the link.</li>
+    <li><code>response.url</code> shows the full link it built. It's the same long link as Step 1, but you didn't have to type it.</li>
+  </ul>
+  <div class="callout turn"><p>Change the latitude to <code>28.61</code> and longitude to <code>77.21</code>. That's Delhi.</p></div>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Use these two to make the request with <code>params</code>, print the link it built, and print the <code>rain</code> value (millimetres of rain right now).</p>
+  <pre class="py" data-title="your_go_4.py">
+forecast_site = "https://api.open-meteo.com/v1/forecast"
+goa_details = {"latitude": 15.49, "longitude": 73.83, "current": "rain"}
+</pre>
+
+  <h2>Step 5: Two safety habits</h2>
+  <p>Real websites are sometimes slow or grumpy. Two small additions keep your pipeline safe:</p>
+  <ul>
+    <li><code>timeout=10</code>: "if the website doesn't answer in 10 seconds, give up". Without it, your code could wait forever, like waiting for a waiter who went home.</li>
+    <li><code>response.raise_for_status()</code>: "if the status code isn't a good one, stop right here with a clear error". It's a smoke alarm. Silent when things are fine, loud when they're not.</li>
+  </ul>
+  <p>Below, we send a silly order on purpose: latitude 999 doesn't exist on Earth.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step5.py">
+import requests
+
+base = "https://api.open-meteo.com/v1/forecast"
+silly_order = {"latitude": 999, "longitude": 78.48, "current": "temperature_2m"}
+
+response = requests.get(base, params=silly_order, timeout=10)
+print(response.status_code)
+print(response.json())
+response.raise_for_status()
+print("You will never see this line")
+</pre>
+  <p>You get <code>400</code>, the website's reason, and then the smoke alarm goes off and the code stops. That's exactly what we want: a loud, clear stop is much better than quietly carrying on with no data.</p>
+  <div class="callout turn"><p>Change <code>999</code> back to <code>17.38</code> and run it again. The alarm stays quiet, and the last line prints.</p></div>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Send this order with a timeout, print the status code and the website's reason, then add the smoke alarm line.</p>
+  <pre class="py" data-title="your_go_5.py">
+weather_site = "https://api.open-meteo.com/v1/forecast"
+moon_details = {"latitude": 500, "longitude": 10, "current": "temperature_2m"}
+</pre>
+
+  <h2>Step 6: Put it in a function</h2>
+  <p>Remember Day 3? A function is a recipe card. Let's write the "get the temperature" steps once and reuse them for any city.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step6.py">
+import requests
+
+def get_temp(lat, lon):
+    base = "https://api.open-meteo.com/v1/forecast"
+    order = {"latitude": lat, "longitude": lon, "current": "temperature_2m"}
+    response = requests.get(base, params=order, timeout=10)
+    response.raise_for_status()
+    return response.json()["current"]["temperature_2m"]
+
+print("Hyderabad:", get_temp(17.38, 78.48))
+print("Delhi:", get_temp(28.61, 77.21))
+</pre>
+  <p>Everything inside the function is Steps 4 and 5. The only new trick: <code>lat</code> and <code>lon</code> go into the <code>order</code> dict, so each call can ask about a different place.</p>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Write a function called <code>get_wind</code> that returns <code>wind_speed_10m</code> for any spot, then call it for both places below and print the results.</p>
+  <pre class="py" data-title="your_go_6.py">
+kochi_lat = 9.93
+kochi_lon = 76.27
+leh_lat = 34.16
+leh_lon = 77.58
+</pre>
+
+  <h2>Step 7: Many cities, one table</h2>
+  <p>Last step. We loop over a list of cities, call our function for each one, and build a table (a list of dicts, Day 2!). This table is exactly what our pipeline will clean and save in the coming weeks.</p>
+  <p class="ex">👀 Example 1: watch me</p>
+  <pre class="py" data-title="step7.py">
+import requests
+
+def get_temp(lat, lon):
+    base = "https://api.open-meteo.com/v1/forecast"
+    order = {"latitude": lat, "longitude": lon, "current": "temperature_2m"}
+    response = requests.get(base, params=order, timeout=10)
+    response.raise_for_status()
+    return response.json()["current"]["temperature_2m"]
+
+cities = [
+    {"city": "Hyderabad", "lat": 17.38, "lon": 78.48},
+    {"city": "Delhi", "lat": 28.61, "lon": 77.21},
+    {"city": "Chennai", "lat": 13.08, "lon": 80.27},
+]
+
+table = []
+for c in cities:
+    temp = get_temp(c["lat"], c["lon"])
+    table.append({"city": c["city"], "temp_c": temp})
+
+print(table)
+</pre>
+  <ul>
+    <li><code>cities</code> is our shopping list: names plus map spots.</li>
+    <li><code>table = []</code> starts an empty basket (remember Day 4's <code>result = []</code>?).</li>
+    <li>For each city, we fetch its temperature and <code>append</code> a new row into the basket.</li>
+  </ul>
+  <div class="callout turn"><p>Add your own city to the <code>cities</code> list. Find its latitude and longitude by searching "<i>your city</i> latitude longitude".</p></div>
+  <p class="ex two">✍️ Example 2: your go</p>
+  <p>Write a <code>get_wind</code> function (or reuse yours from Step 6), loop over these hill stations, and build a table of <code>{"place": ..., "wind": ...}</code> rows. Print the table.</p>
+  <pre class="py" data-title="your_go_7.py">
+hill_stations = [
+    {"place": "Shimla", "lat": 31.10, "lon": 77.17},
+    {"place": "Ooty", "lat": 11.41, "lon": 76.70},
+    {"place": "Darjeeling", "lat": 27.04, "lon": 88.26},
+]
+</pre>
+
+  <section class="challenge">
+    <h3>🏆 Challenge: your first real Extract</h3>
+    <p>This is the real Extract step of our pipeline. Fill in the 5 blanks (<code>____</code>). Each blank tells you which step it comes from. Your Day 3 <code>hottest()</code> and a Day 5 save are already done for you.</p>
+    <p>When it works, you'll see one "Fetched" line per city, then something like this (your temperatures will be different):</p>
+    <pre><code>Fetched 4 cities
+Hottest right now: Chennai at 28.4°C
+Saved to weather_today.json</code></pre>
+    <pre class="py" data-title="challenge.py" data-check="extract" data-expect="Fetched Hyderabad|Fetched Delhi|Fetched Chennai|Fetched Shimla|Fetched 4 cities|Hottest right now:|Saved to weather_today.json" data-fail-hint="Check that you have one Fetched line for each of the 4 cities, and that the last line says Saved to weather_today.json." data-win="Your code just pulled live data off the internet and saved it. That's a real Extract step, the first E of ETL. Data engineers get paid for this.">
+import json
+import requests
+
+
+def get_temp(lat, lon):
+    base = "https://api.open-meteo.com/v1/forecast"
+    order = {"latitude": lat, "longitude": lon, "current": "temperature_2m"}
+    # Blank 1: which requests tool sends an order? (Step 1)
+    response = requests.____(base, params=order, timeout=10)
+    # Blank 2: the smoke alarm (Step 5)
+    response.____()
+    # Blank 3: open the parcel into a dict (Step 2)
+    data = response.____()
+    # Blank 4: which box holds the temperature? (Step 3)
+    return data["____"]["temperature_2m"]
+
+
+# ---------- Your Day 3 tool, already done ----------
+def hottest(rows):
+    hottest_so_far = rows[0]
+    for row in rows:
+        if row["temp_c"] > hottest_so_far["temp_c"]:
+            hottest_so_far = row
+    return hottest_so_far
+
+
+cities = [
+    {"city": "Hyderabad", "lat": 17.38, "lon": 78.48},
+    {"city": "Delhi", "lat": 28.61, "lon": 77.21},
+    {"city": "Chennai", "lat": 13.08, "lon": 80.27},
+    {"city": "Shimla", "lat": 31.10, "lon": 77.17},
+]
+
+table = []
+for c in cities:
+    temp = get_temp(c["lat"], c["lon"])
+    # Blank 5: put the new row into the basket (Step 7)
+    table.____({"city": c["city"], "temp_c": temp})
+    print(f"Fetched {c['city']}: {temp}°C")
+
+print(f"Fetched {len(table)} cities")
+h = hottest(table)
+print(f"Hottest right now: {h['city']} at {h['temp_c']}°C")
+
+with open("weather_today.json", "w") as f:
+    json.dump(table, f)
+print("Saved to weather_today.json")
+</pre>
+    <details><summary>💡 Hint: blanks 1, 2 and 3</summary>
+      <p>All three are things you write after a dot. One sends the order, one is the smoke alarm with a long name, and one opens the parcel (it's also the name of the format the website speaks).</p>
+    </details>
+    <details><summary>💡 Hint: blanks 4 and 5</summary>
+      <p>Blank 4: look at what got printed in Step 2. The temperature lives inside a box whose name means "right now". Blank 5: the same word you used to add a city to a list on Day 2.</p>
+    </details>
+    <details><summary>👀 Answers</summary>
+      <ol>
+        <li><code>get</code></li>
+        <li><code>raise_for_status</code></li>
+        <li><code>json</code></li>
+        <li><code>current</code></li>
+        <li><code>append</code></li>
+      </ol>
+    </details>
+    <p class="meta"><b>Bonus:</b> add a fifth city of your choice, and add the wind speed to every row too.</p>
+  </section>
+
+  <section class="recap">
+    <h3>📝 Today in 3 lines</h3>
+    <ol>
+      <li><code>requests.get(link, params=order, timeout=10)</code> sends an order to a website. <code>status_code</code> 200 means it went well.</li>
+      <li><code>response.json()</code> opens the answer into a dict, and then you dig in with <code>["current"]["temperature_2m"]</code>, just like Day 5.</li>
+      <li><code>raise_for_status()</code> is the smoke alarm. Wrap it all in a function, loop over cities, and you've built the Extract step.</li>
+    </ol>
+  </section>
+  <p><b>Also try it in VS Code:</b> run your challenge as <code>day6.py</code> in your <code>daily-pipeline</code> folder, with <code>(.venv)</code> showing in the terminal. If you see <code>ModuleNotFoundError: No module named 'requests'</code>, you're outside the lunchbox: activate it and run again (Day 0, Step 3). Then open <code>weather_today.json</code>. That's live data your own code fetched. 🌦️</p>
+  <div id="finish"></div>
+</div></main>
+<footer><div class="wrap">Made for curious humans.</div></footer>
+<script src="../assets/app.js?v=20261217a"></script>
+</body>
+</html>

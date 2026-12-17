@@ -10,10 +10,11 @@ const LESSONS = [
   { id: "day-02", status: "closed", closedOn: "7 Dec", week: "Week 1: Setup and basics", title: "Day 2: Variables, lists, dicts, loops", file: "days/day-02.html", blurb: "Boxes, shopping lists, table rows in disguise, and a robot that repeats itself.", mins: 45 },
   { id: "day-03", status: "closed", closedOn: "9 Dec", week: "Week 1: Setup and basics", title: "Day 3: Functions", file: "days/day-03.html", blurb: "Teach Python your own reusable tricks. Write once, call forever.", mins: 45 },
   { id: "day-04", status: "closed", closedOn: "10 Dec", week: "Week 1: Setup and basics", title: "Day 4: Files", file: "days/day-04.html", blurb: "Give Python a memory: save a table, read it back, dodge the text trap.", mins: 45 },
-  { id: "day-05", status: "current", week: "Week 1: Setup and basics", title: "Day 5: JSON", file: "days/day-05.html", blurb: "Read the language websites talk in. Boxes inside boxes, explained slowly.", mins: 45 },
+  { id: "day-05", status: "closed", closedOn: "17 Dec", week: "Week 1: Setup and basics", title: "Day 5: JSON", file: "days/day-05.html", blurb: "Read the language websites talk in. Boxes inside boxes, explained slowly.", mins: 45 },
+  { id: "day-06", status: "current", week: "Week 2: Extract", title: "Day 6: Ask the internet for the weather", file: "days/day-06.html", blurb: "Your code talks to a real weather website and brings back live data.", mins: 45 },
 ];
 const COMING_SOON = [
-  { week: "Week 2: Extract", title: "Day 6: Fetch real weather from the internet", blurb: "Your code talks to a real website for the first time. Unlocks soon." },
+  { week: "Week 2: Extract", title: "Day 7: More data, fewer surprises", blurb: "Fetch hourly forecasts and handle the days the internet misbehaves. Unlocks soon." },
 ];
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
@@ -146,6 +147,9 @@ const FRIENDLY = [
   [/SyntaxError: expected ':'/, () => `Missing colon. Lines starting with <code>for</code>, <code>if</code> or <code>def</code> end with <code>:</code>.`],
   [/SyntaxError/, () => `Python could not read that line. Look for missing quotes, brackets, colons or commas near the arrow.`],
   [/FileNotFoundError|No such file or directory/, () => `Python looked for that file and found nothing. Check the spelling, and make sure the code that <b>writes</b> the file ran first. (On this page, refreshing wipes the pretend disk.)`],
+  [/HTTPError: (\d+)/, m => `The smoke alarm went off: the website answered with status <b>${m[1]}</b>, which means something in your order was wrong. Print <code>response.json()</code> before <code>raise_for_status()</code> to read the website's reason.`],
+  [/ConnectionError|NetworkError|Failed to fetch|Failed to execute 'send'/, () => `Could not reach the website. Check your internet connection and the link's spelling, then run again.`],
+  [/JSONDecodeError|Expecting value/, () => `The answer was not JSON, so <code>.json()</code> could not open it. Check the link: is it the API address, not a normal web page?`],
   [/KeyError: (.+)/, m => `That dictionary has no key called <b>${m[1]}</b>. Check spelling and capitals: it must match the column name exactly.`],
   [/IndexError/, () => `You asked for a list position that does not exist. Remember: counting starts at 0.`],
   [/'NoneType' object is not subscriptable|NoneType/, () => `Something gave back <b>None</b> (Python's word for "nothing"). Did your function forget to <code>return</code> its answer? A function that only prints is a waiter who tells you about the food but never brings it.`],
@@ -218,7 +222,7 @@ async function runQuiet(py, src) {
   py.setStdout({ batched: s => (text += s + "\n") });
   py.setStderr({ batched: s => (text += s + "\n") });
   const g = py.globals.get("dict")();
-  try { await py.loadPackagesFromImports(src); } catch (e) { /* unknown imports surface as a normal error below */ }
+  try { await py.loadPackagesFromImports(src, { messageCallback: () => {}, errorCallback: () => {} }); } catch (e) { /* unknown imports surface as a normal error below */ }
   try { await py.runPythonAsync(src, { globals: g }); } catch (e) { err = String(e.message || e); }
   g.destroy();
   return { text, err };
